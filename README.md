@@ -1,32 +1,37 @@
 # Las Protacs
 
-**A slot machine for PROTACs.** Pull three reels — a warhead, a linker, an E3
-ligase ligand — and watch a degrader assemble. Then watch most of what you
-assemble get thrown away.
+**A design bench for PROTACs, in the browser.** Paste a degrader you already
+have, or a warhead with an exit vector. Get back a ranked, exportable design
+set — with the two bonds somebody has to make, what each piece's precedent in
+the literature is, and what the filters threw away.
 
-The house edge is chemistry: of the 165 million molecules these components
-formally spell out, a third are bonds no chemist would make.
+**[Open the bench →](https://yangsong0626.github.io/las-protacs/)** ·
+[does the browser agree with the library?](https://yangsong0626.github.io/las-protacs/tests/parity.html) ·
+[spin the reels instead](https://yangsong0626.github.io/las-protacs/#spin)
 
-**[Try it →](https://yangsong0626.github.io/las-protacs/)**
+Nothing is uploaded. RDKit runs in the browser, in a worker, and every
+molecule below is built on the machine you are reading this on.
+
+## What a chemist can do with it
+
+| | |
+| --- | --- |
+| **Paste a lead degrader** | It is cut into warhead / linker / E3 ligand, each piece named and counted against the corpus. The linker is then the only thing that varies: scan the shelf by chemotype, by span between attachment points, by how often a linker has actually been used. |
+| **Paste your own warhead** | Mark the exit vector as `[*:1]`. Pick the E3 ligands you can get hold of, filter the linkers, and the cross product comes back assembled, scored and ranked. |
+| **Check precedent** | Every piece carries how many of the 5,181 decomposed degraders used it, by name where the chemotype is unambiguous. A warhead nobody has seen gets its nearest neighbours on the shelf by Morgan similarity. |
+| **See the synthesis** | Each design names its two disconnections and the reagents they need — amide coupling, Suzuki, SNAr, reductive amination — rather than scoring "synthesisability" out of ten. |
+| **Take it with you** | CSV with every property, flag, alert and disconnection, in the sort order on screen; or `.smi` for a docking queue. |
+
+The filters are the same ones the library applies, and they are the point: of
+the 165 million molecules these components formally spell out, a third are
+bonds no chemist would make, and the arithmetic cannot tell you which third.
 
 ![Las Protacs: spinning a warhead, linker and E3 ligand into a degrader, then a
 refused pairing and the one-atom change that rescues it](docs/demo.gif)
 
-*Two spins, then a refusal. Joining that linker to that E3 ligand would make a
-hydrazine — so the tool says which atom to move instead of just saying no:
-mutate the linker's attachment nitrogen to carbon and the same three pieces
-give a legal degrader.*
-
-A PROTAC is three pieces bolted together, which makes it look like a
-combinatorics problem. Decompose every degrader in a public structure set and
-the pieces recombine into **1.65 × 10⁸** formal molecules. That number is a
-trap: a third of them are not molecules a chemist would draw, and the
-arithmetic cannot tell you which third.
-
-This repo is the smallest honest version of that pipeline — decompose real
-degraders into their parts, recombine the parts, and apply the filters that
-decide what is worth a slot in a synthesis queue. Everything below is measured
-on a public dataset, not asserted.
+*The Spin tab, which is where this started: two spins, then a refusal. Joining
+that linker to that E3 ligand would make a hydrazine — so the tool says which
+atom to move instead of just saying no.*
 
 ## The library is decomposed, not invented
 
@@ -52,7 +57,7 @@ Enumeration is the easy part. The interesting part is what each filter removes.
 | --- | --- | --- |
 | raw cross-product | every warhead × linker × E3 | 165,241,890 |
 | attachment chemistry | the bond about to be formed must be one a chemist would make | **105,765,932** (64.0%) |
-| structure alerts | motifs *created by the join*, not inherited from the pieces | ~95,500,000 (90.3% ± 0.4) |
+| structure alerts | motifs *created by the join*, not inherited from the pieces | ~93,300,000 (88.2% ± 0.5) |
 | property bands | ranks what is left against cell-active degrader space | ranked |
 
 **The attachment count is exact, and nothing was enumerated to get it.**
@@ -170,6 +175,66 @@ yardstick — applying them rejects every clinical degrader. The bands here
 property distributions of degraders with reported cellular activity, and they
 **rank** rather than gate.
 
+## The browser is a second implementation, so it is tested like one
+
+A chemist is not going to `pip install` anything, so the bench re-implements
+assembly, the attachment rules, the alerts, the repair, the property bands and
+the anchored decomposition in JavaScript. Two implementations of the same
+chemistry drift, and a drift here is a number somebody trusts.
+
+So `scripts/make_reference.py` writes down what the Python library answers for
+a seeded sample of real component triples, and
+[`docs/tests/parity.html`](https://yangsong0626.github.io/las-protacs/tests/parity.html)
+replays the same inputs through the browser code and compares every field —
+whether the join is allowed, the wording of the refusal, the repaired linker,
+the assembled SMILES, every property, the developability score, the flags, the
+new alerts, the decomposition. **400 triples, 220 decompositions, 5,540 field
+comparisons, zero disagreements**, and the page runs them in about four
+seconds in front of you. It also runs in CI: `node docs/tests/parity.js`.
+
+Three things had to be done differently, because MinimalLib has no `molzip`,
+no `RWMol` and no `FragmentOnBonds`:
+
+- **Assembly is string surgery.** Each `[*:n]` dummy is replaced by a
+  ring-closure digit on the atom it hung off, and the fragments are handed to
+  the parser joined by `.`; a ring closure bridges fragments, so RDKit forms
+  the bond. Checked against `molzip` over 4,000 real component triples: 3,866
+  identical canonical SMILES, 134 differing only in the cyclohexane `@`/`@@`
+  convention that `same_molecule()` exists to see past, and zero genuine
+  differences.
+- **Cutting happens in molblock text**, with an R atom standing in for each
+  severed bond at the coordinates of the atom it replaces. Both details below
+  were found by a design that came back wrong.
+- **Ring perception is rebuilt**, because RDKit's symmetrised SSSR is not
+  exposed to JavaScript: ring bonds come from the SMARTS `*@*`, and the
+  smallest cycle through each is found by breadth-first search inside the
+  ring-bond subgraph. Ring systems then merge the way `decompose.py` merges
+  them — sharing a bond, not an atom, so spiro linkers stay spacers.
+
+## What the bench found that the reel did not
+
+Enumerating a chemist's own warhead against the whole shelf puts molecules in
+front of a reader that a 14 × 22 × 8 demo reel never reached. Three of them
+were bugs, and each is now pinned by a test.
+
+- **An imine nitrogen still makes an N,O-acetal.** JQ1's exit vector is the
+  methine between the diazepine imine and the triazole, so an ether-terminated
+  linker gives a carbon carrying both a nitrogen and an alkoxy oxygen. The
+  alert asked for `[NX3]`, which an imine nitrogen is not, so that combination
+  sat at the top of a sorted design set with nothing against it. Widening the
+  pattern to any nitrogen moved the alert stage from 90.3% to **88.2%** of the
+  attachment survivors — another **2.2 million molecules** the old rule passed.
+- **A cut that drops the wedge drops the configuration.** On JQ1 the bond to
+  the linker *is* the wedge that defines the stereocentre, so carrying the
+  severed bond's wedge through the cut is not a nicety: without it the warhead
+  comes back racemic and every design built on it is a mixture the chemist did
+  not ask for.
+- **Charges do not live in the atom block.** They are `M  CHG` lines after the
+  bond block. A fragment writer that drops them turns a nitro group into a
+  pentavalent nitrogen, the fragment fails to sanitise, and the degrader reads
+  as "does not decompose" rather than as a bug — which is how three nitro-
+  containing degraders were silently refused.
+
 ## What this does not do
 
 The limitations are the point of the exercise, so they get their own section.
@@ -209,6 +274,17 @@ The limitations are the point of the exercise, so they get their own section.
   independently drawn parent — a compound name must be a substructure of that
   drug, a chemotype name must match a diagnostic SMARTS. It earned its keep
   immediately by catching a misdrawn piperazine in the palbociclib reference.
+- **Precedent is per piece, not per pairing.** The bench can tell you that a
+  linker appears in 42 degraders and that pomalidomide appears in 2,059. It
+  cannot tell you whether anyone has put *those two together*, because
+  `data/components.json` ships a count per piece and not the per-degrader
+  table. Regenerating `data/decomposed.json` from the corpus would answer it;
+  that file is 2 MB and is not redistributed here.
+- **The disconnection named is the best one near the join, not a route.** It
+  says "amide coupling, acid + amine" and, where the cut bond is not the bond
+  anybody makes — an acylated pomalidomide, where the N-aryl bond is part of
+  the ligand you buy — it says so. It does not know your protecting groups,
+  and it has no opinion on order of addition.
 - **No synthetic accessibility.** A combination can pass every filter here and
   still take a chemist six weeks.
 
@@ -227,9 +303,20 @@ python scripts/decompose_corpus.py data/protac8k/protac.smi
 # 3. measure the funnel over the whole 1.65e8 space
 python scripts/enumerate_space.py --sample 20000
 
-# 4. build the reel the demo spins, and serve it
-python scripts/build_demo_data.py
+# 4. build what the page loads, and serve it
+python scripts/build_demo_data.py     # the reel the Spin tab spins
+python scripts/build_library.py       # docs/library.json: the shelf the bench filters
+python scripts/make_reference.py      # docs/tests/reference.json: what the port is checked against
 python -m http.server --directory docs    # open localhost:8000
+```
+
+Steps 1-3 need the corpus. Steps 2-4 do not: `data/components.json` is
+committed, so the library, the reel, the funnel and the reference set all
+rebuild without downloading anything.
+
+```bash
+pytest                      # the library, including the molecules that earned each rule
+node docs/tests/parity.js   # the browser port against the library, field by field
 ```
 
 ```python

@@ -222,3 +222,64 @@ def test_repair_is_refused_when_it_would_break_the_ring():
     assert Chem.MolFromSmiles("c1ccn([*:2])c1") is not None
     assert mutate("c1ccn([*:2])c1", 2) is None
     assert mutate("C1CCN([*:2])CC1", 2) == ("C1CCC([*:2])CC1", "N→C")
+
+
+# ---------------------------------------------------------------------------
+# What the design bench found that the demo did not
+# ---------------------------------------------------------------------------
+# The bench enumerates a chemist's own warhead against the whole linker shelf
+# and ranks what comes back, which puts motifs in front of a reader that a
+# 14 x 22 x 8 reel never reached.
+
+
+JQ1_WARHEAD = "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H]([*:1])c1nnc(C)n1-2"
+POMALIDOMIDE = "O=C1CC[C@@H](N2C(=O)c3cccc([*:2])c3C2=O)C(=O)N1"
+ETHER_LINKER = "C(COCCOCCOCCOCCOCCOCC(=O)[*:2])O[*:1]"
+
+
+def test_an_imine_nitrogen_still_makes_an_n_o_acetal():
+    """JQ1's exit vector is a methine between an imine and a triazole.
+
+    Joining an ether-terminated linker there gives a carbon carrying both a
+    nitrogen and an alkoxy oxygen: an N,O-acetal in everything but the
+    oxidation state of the nitrogen.  The alert originally asked for [NX3],
+    which an imine nitrogen is not, so the combination ranked top of a sorted
+    design set with nothing against it.
+    """
+    product = assemble(JQ1_WARHEAD, ETHER_LINKER, POMALIDOMIDE)
+    assert product is not None
+    assert "N,O-acetal" in new_alerts(product, [JQ1_WARHEAD, ETHER_LINKER, POMALIDOMIDE])
+
+
+def test_widening_that_alert_does_not_flag_inherited_motifs():
+    """The widened pattern still only reports what the join created."""
+    piece = "O1CN(CC)C1"
+    assert new_alerts(piece, [piece, "C[*:1]", "C[*:2]"]) == []
+
+
+def test_jq1_keeps_its_configuration_through_a_decomposition():
+    """The warhead a chemist gets back has to be the warhead they put in.
+
+    The bond to the linker is the wedge that defines this stereocentre, so a
+    decomposition that cuts without carrying the wedge hands back a JQ1 with
+    no configuration at all -- and every design built on it is then a mixture
+    the chemist did not ask for.
+    """
+    degrader = assemble(JQ1_WARHEAD, "O=C(CC[*:1])NCCOCCOCCOCC(=O)[*:2]", POMALIDOMIDE)
+    d = decompose(degrader)
+    assert d is not None
+    centres = Chem.FindMolChiralCenters(
+        Chem.MolFromSmiles(d.warhead), includeUnassigned=True, useLegacyImplementation=False
+    )
+    assert centres, "the warhead came back without its stereocentre"
+    assert all(tag in ("R", "S") for _, tag in centres)
+
+
+def test_charges_survive_a_decomposition():
+    """A nitro group is a charge pair, and charges do not live in the atom
+    block.  A cut that drops them turns the nitrogen pentavalent, and the
+    whole degrader then reads as "does not decompose"."""
+    warhead = "O=C(Nc1ccc([*:1])cc1)c1ccc([N+](=O)[O-])o1"
+    d = decompose(assemble(warhead, "O=C(CC[*:1])NCCCCCC(=O)[*:2]", POMALIDOMIDE))
+    assert d is not None
+    assert "[N+]" in d.warhead and "[O-]" in d.warhead

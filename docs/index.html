@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Las Protacs — PROTAC recombination, filtered</title>
-<meta name="description" content="Las Protacs: spin a warhead, a linker and an E3 ligand into a degrader — then see whether the chemistry survives.">
+<title>Las Protacs — a design bench for PROTACs</title>
+<meta name="description" content="Paste a degrader or a warhead, scan 2,829 linkers and 59 E3 ligands cut out of real degraders, and export a ranked, synthesisable design set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -126,6 +126,124 @@
     .window{height:3.6rem}
     .funnel{text-align:left}
   }
+
+  /* ---- tabs ---- */
+  .tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--edge);margin-bottom:1.4rem}
+  .tab{appearance:none;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;
+    color:var(--muted);font-size:.9rem;font-weight:500;padding:.55rem .9rem;margin-bottom:-1px}
+  .tab:hover{background:none;color:#dfe4ec}
+  .tab.on{color:#dfe4ec;border-bottom-color:var(--warhead)}
+  .panel[hidden]{display:none}
+
+  /* ---- the bench ---- */
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:1.05rem;margin-bottom:1.1rem}
+  .card > h2{margin:0 0 .2rem;font-size:1rem;font-weight:600;letter-spacing:-.01em}
+  .card > .sub{font-size:.78rem;color:var(--muted);margin:0 0 .85rem}
+  .bench.loading{opacity:.55;pointer-events:none}
+
+  .mode-options{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+  .mode-option{display:flex;align-items:center;gap:.45rem;border:1px solid var(--edge);border-radius:9px;
+    padding:.5rem .75rem;cursor:pointer;font-size:.84rem;background:var(--rail)}
+  .mode-option.on{border-color:var(--warhead);box-shadow:0 0 0 1px var(--warhead) inset}
+  .mode-option input{accent-color:var(--warhead)}
+
+  textarea{width:100%;min-height:4.6rem;resize:vertical;background:var(--rail);color:#dfe4ec;
+    border:1px solid var(--edge);border-radius:9px;padding:.6rem .7rem;font-family:var(--mono);font-size:.76rem;
+    line-height:1.5}
+  textarea:focus-visible{outline:2px solid var(--warhead);outline-offset:1px}
+  .row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:.7rem}
+  .note{font-size:.78rem;color:var(--muted);margin:.5rem 0 0}
+  button.link{background:none;border:none;color:var(--warhead);padding:.2rem .1rem;font-size:.78rem;
+    text-decoration:underline;text-underline-offset:2px}
+  button.link:hover{background:none;color:#8ab4ff}
+  #status{font-family:var(--mono);font-size:.72rem;color:var(--muted);min-height:1.1rem;margin-left:auto}
+  #status.bad{color:var(--fail)}
+
+  /* ---- controls ---- */
+  .control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+  .control h3{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 .45rem;font-weight:500}
+  .chip-toggle{display:inline-flex;align-items:center;gap:.33rem;border:1px solid var(--edge);border-radius:7px;
+    padding:.26rem .5rem;margin:0 .3rem .3rem 0;font-size:.74rem;cursor:pointer;background:var(--rail)}
+  .chip-toggle b{font-family:var(--mono);font-size:.66rem;color:var(--muted);font-weight:400}
+  .chip-toggle input{accent-color:var(--linker)}
+  .slider-row{display:flex;align-items:center;gap:.5rem}
+  input[type=range]{flex:1;accent-color:var(--linker)}
+  input[type=number]{width:5.2rem;background:var(--rail);color:#dfe4ec;border:1px solid var(--edge);
+    border-radius:7px;padding:.33rem .45rem;font-family:var(--mono);font-size:.74rem}
+  .readout-sm{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .switch{display:flex;align-items:center;gap:.4rem;font-size:.78rem;margin-top:.4rem;cursor:pointer}
+  .switch input{accent-color:var(--pass)}
+  .e3-group{border:1px solid var(--edge);border-radius:8px;margin-bottom:.4rem;overflow:hidden}
+  .e3-group-head{display:flex;justify-content:space-between;background:var(--rail);padding:.3rem .55rem;
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .e3-option{display:flex;align-items:center;gap:.45rem;padding:.3rem .55rem;font-size:.76rem;cursor:pointer}
+  .e3-option:hover{background:var(--rail)}
+  .e3-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .e3-uses{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+  .e3-option input{accent-color:var(--e3)}
+
+  /* ---- report ---- */
+  .drawing{background:var(--paper);border-radius:10px;overflow:hidden;margin-bottom:.8rem}
+  .drawing svg{display:block;width:100%;height:auto}
+  .piece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}
+  .piece-card{background:var(--rail);border:1px solid var(--edge);border-radius:9px;padding:.55rem .65rem;min-width:0}
+  .piece-head{display:flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.62rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .piece-head i{width:.56rem;height:.56rem;border-radius:2px;flex:none}
+  .piece-name{font-size:.86rem;font-weight:500;margin:.25rem 0 .15rem}
+  .piece-note{font-size:.72rem;color:var(--muted);line-height:1.45}
+  .piece-smiles,.full-smiles{display:block;font-family:var(--mono);font-size:.64rem;color:#9aa3b4;
+    margin-top:.4rem;word-break:break-all;line-height:1.4}
+  .inline-props{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-family:var(--mono);font-size:.72rem;
+    color:var(--muted);margin-top:.75rem}
+  .inline-props .dev{color:var(--pass)}
+
+  .synthesis{margin-top:.85rem;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+  .synthesis-head{background:var(--rail);padding:.35rem .6rem;font-family:var(--mono);font-size:.63rem;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .synthesis-row{display:grid;grid-template-columns:8.5rem 3.6rem 14rem 1fr;gap:.5rem;padding:.42rem .6rem;
+    font-size:.78rem;align-items:baseline;border-top:1px solid var(--edge)}
+  .sy-where{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+  .sy-bond{font-family:var(--mono);color:var(--linker)}
+  .sy-name{font-weight:500}
+  .sy-how{color:var(--muted);font-size:.74rem}
+  .synthesis-note{padding:.42rem .6rem;border-top:1px solid var(--edge);font-size:.74rem;color:var(--muted)}
+
+  /* ---- funnel + results ---- */
+  .funnel-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1px;background:var(--edge);
+    border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin-bottom:.9rem}
+  .funnel-stage{background:var(--panel);padding:.6rem .75rem}
+  .funnel-stage.dim{color:var(--muted)}
+  .fs-n{font-family:var(--mono);font-size:1.02rem;font-weight:500}
+  .fs-l{font-size:.72rem;margin-top:.1rem}
+  .fs-note{font-size:.68rem;color:var(--muted);margin-top:.18rem;line-height:1.4}
+
+  .table-scroll{overflow-x:auto;border:1px solid var(--edge);border-radius:10px}
+  table.designs{border-collapse:collapse;width:100%;font-size:.76rem}
+  table.designs th,table.designs td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--edge);
+    white-space:nowrap}
+  table.designs th{position:sticky;top:0;background:var(--rail);font-family:var(--mono);font-size:.63rem;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500;z-index:1}
+  table.designs th.sortable{cursor:pointer}
+  table.designs th.asc::after{content:" \2191"} table.designs th.desc::after{content:" \2193"}
+  table.designs tbody tr{cursor:pointer}
+  table.designs tbody tr:hover{background:#1e222b}
+  table.designs tr.has-alert td.col-notes{color:var(--linker)}
+  table.designs tr.repaired td.col-linker{color:var(--pass)}
+  td.col-joins,td.col-notes{white-space:normal;min-width:14rem;color:var(--muted)}
+  td.col-developability{font-family:var(--mono)}
+
+  .detail{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:1rem;margin-top:1rem}
+  .detail[hidden]{display:none}
+  .detail-head{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:.6rem}
+  .flag{font-size:.76rem;color:var(--muted);padding:.25rem 0;border-top:1px solid var(--edge)}
+  .flag.alert{color:var(--linker)} .flag.repaired{color:var(--pass)}
+  ul.nearest{list-style:none;padding:0;margin:.6rem 0 0;font-size:.78rem}
+  ul.nearest li{padding:.35rem 0;border-top:1px solid var(--edge)}
+  ul.nearest b{font-family:var(--mono);color:var(--pass);margin-right:.4rem}
+  ul.nearest code{display:block;font-family:var(--mono);font-size:.62rem;color:#9aa3b4;word-break:break-all}
 </style>
 </head>
 <body>
@@ -133,11 +251,114 @@
 
   <header>
     <h1>Las Protacs
-      <span>Spin a warhead, a linker and an E3 ligand. See whether the chemistry survives.</span>
+      <span>Paste a degrader or a warhead. Get a ranked, synthesisable design set you can export.</span>
     </h1>
     <div class="funnel" id="funnel"></div>
   </header>
 
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-panel="design" type="button">Design</button>
+    <button class="tab" data-panel="spin" type="button">Spin</button>
+  </nav>
+
+  <section class="panel" id="panel-design">
+    <div class="bench loading" id="bench">
+
+      <div class="card">
+        <h2>Start from what you already have</h2>
+        <p class="sub">Nothing leaves your machine: RDKit runs in the browser, and so does every
+          molecule built below.</p>
+        <div class="mode-options">
+          <label class="mode-option on" data-mode="lead">
+            <input type="radio" name="mode" checked><span>I have a lead degrader</span>
+          </label>
+          <label class="mode-option" data-mode="warhead">
+            <input type="radio" name="mode"><span>I have a warhead</span>
+          </label>
+        </div>
+        <textarea id="smiles-input" spellcheck="false"
+          placeholder="SMILES of a whole degrader, or of a warhead with its exit vector as [*:1]"></textarea>
+        <p class="note" id="input-hint"></p>
+        <div class="row">
+          <button class="primary" id="btn-analyse" type="button">Decompose</button>
+          <span class="readout-sm">try:</span>
+          <span id="examples"></span>
+          <span id="status"></span>
+        </div>
+      </div>
+
+      <div class="card" id="report" hidden>
+        <h2 id="report-title">Your lead, cut into three</h2>
+        <div id="report-body"></div>
+      </div>
+
+      <div class="card">
+        <h2>Which part of the shelf to try</h2>
+        <p class="sub" id="library-note">loading the component library…</p>
+        <div class="control-grid">
+          <div class="control">
+            <h3>Linker chemotype</h3>
+            <div id="chemotypes"></div>
+            <div class="row">
+              <button class="link" id="select-all-types" type="button">all</button>
+              <button class="link" id="clear-types" type="button">none</button>
+            </div>
+          </div>
+          <div class="control">
+            <h3>Span between attachment points</h3>
+            <div class="slider-row">
+              <input type="range" id="span-min" min="0" max="40" value="0">
+              <input type="range" id="span-max" min="0" max="40" value="40">
+            </div>
+            <div class="readout-sm" id="span-readout">—</div>
+            <h3 style="margin-top:.8rem">Only linkers used in at least</h3>
+            <div class="slider-row">
+              <input type="number" id="min-uses" min="0" value="0">
+              <span class="readout-sm">real degraders</span>
+            </div>
+          </div>
+          <div class="control">
+            <h3>E3 ligands</h3>
+            <div id="e3-picker"></div>
+            <label class="switch"><input type="checkbox" id="all-e3">
+              <span>use these instead of the one from my lead</span></label>
+          </div>
+          <div class="control">
+            <h3>Run</h3>
+            <div class="slider-row">
+              <span class="readout-sm">build at most</span>
+              <input type="number" id="limit" min="10" max="5000" value="300">
+              <span class="readout-sm">designs</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="allow-repair" checked>
+              <span>repair refused joins by mutating the linker</span></label>
+            <label class="switch"><input type="checkbox" id="hide-alerts">
+              <span>drop anything the join makes an alert in</span></label>
+            <div class="row">
+              <button class="primary" id="btn-run" type="button" disabled>Run</button>
+            </div>
+            <p class="note" id="run-label">Decompose a lead or check a warhead first.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="results-card" hidden>
+        <h2>Designs</h2>
+        <p class="sub">Ranked by closeness to active-degrader space, anything the join made an alert
+          in pushed below. Click a row for the structure and the two bonds to make.</p>
+        <div class="funnel-row" id="funnel-readout"></div>
+        <div class="table-scroll"><div id="results-body"></div></div>
+        <div class="row">
+          <button id="btn-csv" type="button">Export CSV</button>
+          <button id="btn-smi" type="button">Export .smi</button>
+        </div>
+        <div class="detail" id="detail" hidden></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel" id="panel-spin" hidden>
   <div class="stats" id="stats"></div>
 
   <div class="machine">
@@ -178,13 +399,19 @@
     <div class="props" id="props"></div>
   </div>
 
+  </section>
+
   <footer id="footer">
-    Every component on these reels was cut out of a real degrader: the library is
-    decomposed from the <a href="https://doi.org/10.5281/zenodo.7278277">PROTAC-8K</a>
-    structure set, and the reel shows the most frequently used pieces.
-    Decomposition, assembly, attachment rules and properties all run in
-    <a href="https://www.rdkit.org/">RDKit</a>. Warhead names were assigned by hand
-    from structure and are not part of the dataset.
+    Every component here was cut out of a real degrader: the library is decomposed
+    from the <a href="https://doi.org/10.5281/zenodo.7278277">PROTAC-8K</a> structure
+    set — 990 warheads, 2,829 linkers and 59 E3 ligands recovered from 5,181 degraders,
+    every one of which reassembles to the molecule it came from. Decomposition, assembly,
+    the attachment rules and the properties all run in
+    <a href="https://www.rdkit.org/">RDKit</a>, in your browser; nothing is uploaded.
+    The browser code is a port of the Python library and is checked against it field by
+    field — <a href="tests/parity.html">see for yourself</a>. Piece names were assigned by
+    hand from structure and are not part of the dataset. No ternary complex geometry is
+    modelled: a 2D filter tells you what is worth modelling, not what will degrade.
     <a href="https://github.com/yangsong0626/las-protacs">Source and method</a>.
   </footer>
 </div>
@@ -520,7 +747,32 @@ async function boot(){
   const start = keys[Math.floor(Math.random() * keys.length)].split('-').map(Number);
   spin(start);
 }
-boot();
+/* The slot machine loads its own copy of RDKit, so it is booted the first
+   time somebody opens the tab rather than on every page load.  Most visitors
+   are here for the bench. */
+let spinBooted = false;
+window.bootSpin = function(){
+  if(spinBooted) return;
+  spinBooted = true;
+  boot();
+};
 </script>
+<script>
+/* Tabs.  The resume links at /las-protacs/ still land somewhere that spins. */
+(function(){
+  const panels = {design: document.getElementById('panel-design'),
+                  spin: document.getElementById('panel-spin')};
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(name){
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.panel === name));
+    Object.keys(panels).forEach(k => { panels[k].hidden = k !== name; });
+    if(name === 'spin') window.bootSpin();
+    if(location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.panel)));
+  show(location.hash.slice(1) === 'spin' ? 'spin' : 'design');
+})();
+</script>
+<script src="js/app.js"></script>
 </body>
 </html>

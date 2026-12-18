@@ -3,11 +3,11 @@
  "attachment": 105765932,
  "attachment_exact": true,
  "sample": 20000,
- "sample_clean": 18058,
- "clean_rate": 0.9029,
+ "sample_clean": 17646,
+ "clean_rate": 0.8823,
  "clean_ci": [
-  0.8987186385284861,
-  0.9069266131315751
+  0.8777602147577582,
+  0.8866929490785321
  ],
- "clean_estimate": 95496060
+ "clean_estimate": 93317281
 }

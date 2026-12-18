@@ -20,6 +20,9 @@
     sort: { key: 'developability', dir: -1 },
     lib: null,
     busy: false,
+    target: null,
+    targets: null,
+    model: null,
   };
 
   // ------------------------------------------------------------ the worker
@@ -100,6 +103,35 @@
     $('library-note').textContent =
       fmtInt(ready.counts.linkers) + ' linkers and ' + fmtInt(ready.counts.e3s) +
       ' E3 ligands, cut out of ' + fmtInt(ready.counts.degraders) + ' real degraders';
+
+    // Targets, so the shelf can be narrowed to what has been used against the
+    // protein in front of the chemist.
+    const list = $('target-options');
+    list.textContent = '';
+    for (const [name, n] of ready.targets || []) {
+      const opt = el('option');
+      opt.value = name;
+      opt.label = name + ' \u00b7 ' + fmtInt(n) + ' uses';
+      list.appendChild(opt);
+    }
+    state.targets = new Set((ready.targets || []).map(t => t[0]));
+    if (ready.corpus) {
+      $('corpus-note').textContent =
+        'Pairings come from ' + fmtInt(ready.corpus.decomposed) + ' corpus entries that ' +
+        'decomposed cleanly, each carrying its target protein, its E3 ligase and, for ' +
+        '1,502 of them, whether the degrader worked.';
+    }
+    state.model = ready.model;
+    if (ready.model) {
+      const a = ready.model.auroc;
+      $('model-note').textContent =
+        'Degradation model: logistic regression on ' + fmtInt(ready.model.n) +
+        ' labelled entries. On a target nobody has degraded it separates high from low ' +
+        'at AUROC ' + a.target.mean.toFixed(2) + ' \u2014 a weak prior, not a prediction. ' +
+        'A random split would flatter it to ' + a.random.mean.toFixed(2) + '.';
+    } else {
+      $('model-note').textContent = 'No degradation model loaded.';
+    }
   }
 
   function chosenChemotypes() {
@@ -253,6 +285,11 @@
     box.appendChild(pieces);
 
     box.appendChild(synthesisBlock(syn));
+    if (res.pair) {
+      box.appendChild(precedentBlock({
+        pair: res.pair, linkerRecord: res.linkerRecord, score: null,
+      }));
+    }
 
     if (res.properties) {
       const props = el('div', 'inline-props');
@@ -331,11 +368,14 @@
     $('results-body').textContent = '';
     $('funnel-readout').textContent = '';
 
+    const target = $('target').value.trim();
     const options = {
       limit: Number($('limit').value) || 300,
       repair: $('allow-repair').checked,
       hideAlerts: $('hide-alerts').checked,
+      target: ($('only-target').checked && target) ? target : null,
     };
+    state.target = target || null;
     const filter = currentFilter();
     const payload = { warhead: state.warhead, filter, options };
 
@@ -406,7 +446,18 @@
     { key: 'rotb', label: 'rot', get: r => r.properties.rotb, sortable: true, sortVal: r => r.properties.rotb },
     { key: 'developability', label: 'dev', get: r => r.developability.toFixed(3), sortable: true,
       sortVal: r => r.developability },
-    { key: 'uses', label: 'precedent', get: r => fmtInt(r.linkerUses) + ' / ' + fmtInt(r.e3Uses),
+    { key: 'pair', label: 'this pairing', get: r => {
+        if (!r.pair) return '\u2014';
+        if (!r.pair.seen) return 'new pairing';
+        const bits = [fmtInt(r.pair.seen) + ' made'];
+        if (r.pair.high || r.pair.low) bits.push(r.pair.high + ' worked / ' + r.pair.low + ' did not');
+        if (r.pairOnTarget) bits.push(r.pairOnTarget + ' on ' + state.target);
+        return bits.join(' \u00b7 ');
+      }, sortable: true, sortVal: r => (r.pair ? r.pair.seen : -1) },
+    { key: 'model', label: 'model', get: r => (r.score === null || r.score === undefined)
+        ? '\u2014' : r.score.toFixed(2), sortable: true,
+      sortVal: r => (r.score === null || r.score === undefined ? -1 : r.score) },
+    { key: 'uses', label: 'piece uses', get: r => fmtInt(r.linkerUses) + ' / ' + fmtInt(r.e3Uses),
       sortable: true, sortVal: r => r.linkerUses },
     { key: 'joins', label: 'bonds to make', get: r => r.synthesis
         ? r.synthesis.warheadJoin.name + ' + ' + r.synthesis.e3Join.name : '', sortable: false },
@@ -492,6 +543,7 @@
         'this pairing was refused — ' + row.refused + ' — and repaired by mutating the linker: ' + row.repairNote));
     }
     if (row.synthesis) box.appendChild(synthesisBlock(row.synthesis));
+    box.appendChild(precedentBlock(row));
 
     const smi = el('code', 'full-smiles', row.smiles);
     box.appendChild(smi);
@@ -508,6 +560,58 @@
       width: Math.min(900, box.clientWidth || 760), height: 300,
     });
     drawing.innerHTML = res.svg || '<div class="empty">could not draw this one</div>';
+  }
+
+
+  /* What the corpus has actually done with these pieces, and what the model
+   * score is worth for this chemist's target. */
+  function precedentBlock(row) {
+    const wrap = el('div', 'synthesis');
+    wrap.appendChild(el('div', 'synthesis-head', 'What has been made with these pieces'));
+
+    const pair = row.pair;
+    const line = el('div', 'synthesis-note');
+    if (!pair || !pair.seen) {
+      line.textContent = 'This linker and this E3 ligand have not been put together in the ' +
+        'corpus. That is not an argument against it \u2014 most pairings have never been made.';
+    } else {
+      let text = 'This exact pairing appears in ' + fmtInt(pair.seen) + ' degrader' +
+        (pair.seen === 1 ? '' : 's');
+      if (pair.high || pair.low) {
+        text += ', of which ' + pair.high + ' degraded well and ' + pair.low + ' did not';
+      }
+      if ((pair.targets || []).length) {
+        text += '. Targets: ' + pair.targets.map(t => t[0] + ' (' + t[1] + ')').join(', ');
+      }
+      line.textContent = text + '.';
+    }
+    wrap.appendChild(line);
+
+    if (pair && pair.stereoInsensitive) {
+      wrap.appendChild(el('div', 'synthesis-note',
+        'Matched ignoring stereochemistry: the shelf was cut out of 3D structures, which ' +
+        'always carry a configuration, while the corpus leaves the glutarimide centre ' +
+        'unspecified \u2014 as the papers mostly do, since it racemises.'));
+    }
+
+    if (row.linkerRecord && (row.linkerRecord.targets || []).length) {
+      wrap.appendChild(el('div', 'synthesis-note',
+        'This linker has been used against: ' +
+        row.linkerRecord.targets.map(t => t[0] + ' (' + t[1] + ')').join(', ') + '.'));
+    }
+
+    if (row.score !== null && row.score !== undefined && state.model) {
+      const known = state.target && state.model.targets.indexOf(state.target) !== -1;
+      const a = state.model.auroc;
+      const n = el('div', 'synthesis-note');
+      n.textContent = 'Model score ' + row.score.toFixed(2) + '. ' + (known
+        ? 'Your target is one the corpus has labelled data for, where this model reaches ' +
+          'AUROC around 0.7\u20130.8 within the target.'
+        : 'On targets held out of training it reaches AUROC ' + a.target.mean.toFixed(2) +
+          ' \u00b1 ' + a.target.sd.toFixed(2) + ' \u2014 treat it as a tiebreaker, not a ranking.');
+      wrap.appendChild(n);
+    }
+    return wrap;
   }
 
   // -------------------------------------------------------------- exports
@@ -536,6 +640,7 @@
     const head = ['design', 'smiles', 'mw', 'clogp', 'tpsa', 'hbd', 'hba', 'rotb', 'rings', 'heavy',
       'developability', 'alerts', 'flags', 'warhead_join', 'warhead_join_how', 'e3_join', 'e3_join_how',
       'linker', 'linker_class', 'linker_span', 'linker_uses', 'e3', 'e3_family', 'e3_uses',
+      'pairing_made', 'pairing_worked', 'pairing_failed', 'pairing_targets', 'model_score',
       'repaired_from', 'repair', 'warhead'];
     const esc = v => {
       const s = v === null || v === undefined ? '' : String(v);
@@ -550,6 +655,9 @@
         r.synthesis ? r.synthesis.warheadJoin.name : '', r.synthesis ? r.synthesis.warheadJoin.how : '',
         r.synthesis ? r.synthesis.e3Join.name : '', r.synthesis ? r.synthesis.e3Join.how : '',
         r.linker, r.linkerClass, r.linkerSpan, r.linkerUses, r.e3, r.e3Family, r.e3Uses,
+        r.pair ? r.pair.seen : '', r.pair ? (r.pair.high || 0) : '', r.pair ? (r.pair.low || 0) : '',
+        r.pair ? (r.pair.targets || []).map(t => t[0]).join('; ') : '',
+        (r.score === null || r.score === undefined) ? '' : r.score.toFixed(4),
         r.repairedFrom || '', r.repairNote || '', r.warhead,
       ].map(esc).join(','));
     });

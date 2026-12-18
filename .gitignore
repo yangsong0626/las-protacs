@@ -12,3 +12,8 @@ data/protacdb/
 # corpus.  data/components.json *is* committed, so the funnel and the demo can
 # be rebuilt without downloading the structure set.
 data/decomposed.json
+
+# Per-entry table: 3.5 MB, and reproducible in about ten seconds from the
+# PROTAC-8K entry index.  docs/pairs.json, the aggregate the page loads, *is*
+# committed, so the bench works without it.
+data/entries.json

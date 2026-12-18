@@ -1,0 +1,198 @@
+{
+ "provenance": {
+  "corpus": "PROTAC-8K",
+  "corpus_doi": "10.5281/zenodo.14715718",
+  "corpus_license": "CC BY 4.0",
+  "upstream": "PROTAC-DB 3.0",
+  "upstream_doi": "10.1093/nar/gkae768",
+  "note": "Pieces, pairings and coverage are derived here by decomposing the corpus SMILES. Degradation labels, target and ligase assignments are the corpus's own."
+ },
+ "n_entries": 1320,
+ "high_rate": 0.3682,
+ "features": [
+  "mw",
+  "clogp",
+  "tpsa",
+  "hbd",
+  "hba",
+  "rotb",
+  "rings",
+  "heavy",
+  "linker_span",
+  "linker_rot",
+  "linker_heavy",
+  "linker_frac",
+  "is_vhl",
+  "cls_PEG",
+  "cls_short_PEG",
+  "cls_alkyl",
+  "cls_amide_alkyl",
+  "cls_saturated_N-ring",
+  "cls_alkyne",
+  "cls_ether",
+  "cls_triazole",
+  "cls_aryl"
+ ],
+ "mean": [
+  952.307576,
+  5.284538,
+  218.458788,
+  4.371212,
+  13.054545,
+  19.089394,
+  7.318939,
+  67.593182,
+  11.517424,
+  8.525,
+  14.865152,
+  0.220367,
+  0.399242,
+  0.268182,
+  0.09697,
+  0.093182,
+  0.186364,
+  0.263636,
+  0.049242,
+  0.042424,
+  0.0,
+  0.0
+ ],
+ "scale": [
+  162.956147,
+  2.233095,
+  40.357932,
+  1.414778,
+  2.854565,
+  6.230026,
+  1.313314,
+  10.902826,
+  5.352258,
+  5.264603,
+  6.932576,
+  0.093571,
+  0.489743,
+  0.443013,
+  0.295916,
+  0.290687,
+  0.3894,
+  0.440604,
+  0.216374,
+  0.201555,
+  1.0,
+  1.0
+ ],
+ "coef": [
+  0.56658,
+  1.058828,
+  0.103388,
+  -0.003771,
+  0.966091,
+  -0.153384,
+  0.306602,
+  -1.777203,
+  0.168035,
+  -0.375175,
+  0.388451,
+  -0.405544,
+  -0.205812,
+  -0.037709,
+  0.079022,
+  0.014098,
+  -0.204322,
+  0.115764,
+  0.146411,
+  -0.068958,
+  0.0,
+  0.0
+ ],
+ "intercept": -0.099355,
+ "chemotypes": [
+  "PEG",
+  "short PEG",
+  "alkyl",
+  "amide/alkyl",
+  "saturated N-ring",
+  "alkyne",
+  "ether",
+  "triazole",
+  "aryl"
+ ],
+ "auroc": {
+  "random": {
+   "mean": 0.708,
+   "sd": 0.025,
+   "folds": 25,
+   "label": "random 5-fold over entries"
+  },
+  "molecule": {
+   "mean": 0.705,
+   "sd": 0.023,
+   "folds": 5,
+   "label": "grouped by molecule (no structure in both halves)"
+  },
+  "warhead": {
+   "mean": 0.632,
+   "sd": 0.065,
+   "folds": 5,
+   "label": "grouped by warhead (held-out chemotypes)"
+  },
+  "target": {
+   "mean": 0.612,
+   "sd": 0.059,
+   "folds": 5,
+   "label": "grouped by target (held-out proteins)"
+  }
+ },
+ "within_target": [
+  {
+   "target": "AR-V7",
+   "n": 132,
+   "high_rate": 0.379,
+   "auroc": 0.8
+  },
+  {
+   "target": "EGFR_L858R",
+   "n": 82,
+   "high_rate": 0.366,
+   "auroc": 0.711
+  },
+  {
+   "target": "BTK",
+   "n": 66,
+   "high_rate": 0.697,
+   "auroc": 0.803
+  },
+  {
+   "target": "BRD4",
+   "n": 59,
+   "high_rate": 0.593,
+   "auroc": 0.713
+  },
+  {
+   "target": "CDK6",
+   "n": 33,
+   "high_rate": 0.636,
+   "auroc": 0.858
+  },
+  {
+   "target": "ALK",
+   "n": 32,
+   "high_rate": 0.531,
+   "auroc": 0.856
+  },
+  {
+   "target": "CDK4",
+   "n": 32,
+   "high_rate": 0.281,
+   "auroc": 0.795
+  },
+  {
+   "target": "HDAC6",
+   "n": 31,
+   "high_rate": 0.677,
+   "auroc": 0.525
+  }
+ ],
+ "honest_number": "target",
+ "caveat": "Trained on 1,320 entries whose degradation was called high or low from DC50/Dmax. On a target nobody has degraded, this separates high from low at AUROC 0.61 -- a weak prior, not a prediction. A random split flatters it to 0.71, and grouping by molecule does not fix that, because what leaks is the target rather than the structure. It models no ternary complex and has never seen a cell."
+}

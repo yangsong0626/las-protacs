@@ -18,7 +18,8 @@ molecule below is built on the machine you are reading this on.
 | --- | --- |
 | **Paste a lead degrader** | It is cut into warhead / linker / E3 ligand, each piece named and counted against the corpus. The linker is then the only thing that varies: scan the shelf by chemotype, by span between attachment points, by how often a linker has actually been used. |
 | **Paste your own warhead** | Mark the exit vector as `[*:1]`. Pick the E3 ligands you can get hold of, filter the linkers, and the cross product comes back assembled, scored and ranked. |
-| **Check precedent** | Every piece carries how many of the 5,181 decomposed degraders used it, by name where the chemotype is unambiguous. A warhead nobody has seen gets its nearest neighbours on the shelf by Morgan similarity. |
+| **Check precedent** | Not just "is this linker popular" but "has anyone put *this* linker with *that* E3 ligand" — 3,146 pairings, each with the targets it was used against and, where the corpus measured it, whether those degraders worked. |
+| **Narrow to your target** | 235 proteins. Ask for the linkers somebody has used against BRD4 and the shelf goes from 2,829 to 171. |
 | **See the synthesis** | Each design names its two disconnections and the reagents they need — amide coupling, Suzuki, SNAr, reductive amination — rather than scoring "synthesisability" out of ten. |
 | **Take it with you** | CSV with every property, flag, alert and disconnection, in the sort order on screen; or `.smi` for a docking queue. |
 
@@ -235,6 +236,100 @@ were bugs, and each is now pinned by a test.
   as "does not decompose" rather than as a bug — which is how three nitro-
   containing degraders were silently refused.
 
+## Precedent at the pairing level, and what the degraders did
+
+A count per piece cannot answer the first question a chemist asks of a design:
+has anyone made this combination? `data/components.json` counts pieces because
+that is all a decomposition needs. The corpus carries more.
+
+PROTAC-8K's entry index records, for every degrader, the target protein and the
+E3 ligase by name and UniProt accession, a degradation label derived from
+DC50/Dmax, and the PROTAC-DB compound it came from.
+`scripts/ingest_entries.py` runs the same anchored decomposition over those
+SMILES and turns it into a table the bench can ask questions of:
+
+| | |
+| --- | --- |
+| entries decomposed | 7,491 of 8,636 |
+| distinct linker–E3 pairings | 3,146 |
+| targets | 332 (235 reachable from the shelf) |
+| E3 ligases named | 16, including the DCAF16 / KEAP1 / RNF114 / KLHDC2 tail that `e3_library.py` has no pattern for |
+| entries with a degradation label | 1,502 |
+
+So a row can say *this pairing appears in 43 degraders, of which 3 degraded
+well and 12 did not, against GSK3A, PARP1 and EZH2* — and, when it has never
+been made, say that instead of staying silent.
+
+The entry index is 3.4 MB and ships inside `PROTAC-8K.zip`; it is also
+committed to the DegradeMaster repository, so this step needs no 97 MB
+download.
+
+### The shelf is more confident about stereochemistry than the corpus is
+
+Matching a shelf piece to a row in that table is not string equality, and the
+reason is worth knowing if you use `data/components.json` for anything else.
+
+The shelf was cut out of PROTAC-8K's **3D structures**, read through Open
+Babel. The pairing table is cut out of the same release's **SMILES**. A 3D
+structure has a configuration at every stereocentre whether or not anybody
+claimed one, so the mol2 route reads a tag off the glutarimide carbon of every
+CRBN ligand — and the corpus's own SMILES leave that centre unspecified, in
+3,705 entries against 2 that specify it. The SMILES are right to: that centre
+racemises in hours, and the papers mostly do not claim one.
+
+So the shelf's "Pomalidomide 4-substituted" is `[C@@H]` where the literature
+says nothing, and a lookup keyed on the exact string reports no precedent for
+the most-used E3 ligand in the corpus. The page re-canonicalises both keyings
+in the browser, tries the exact string first, and says on the row when a match
+was only stereochemistry-insensitive.
+
+## A degradation model, and the split that tells you what it is worth
+
+The property bands rank by resemblance to degraders that worked. With 1,502
+labelled entries the resemblance can be checked against the measurement.
+`scripts/fit_degradation_model.py` fits a logistic regression on 22
+interpretable features — no fingerprints, because 1,320 usable entries would
+not support them.
+
+How it is evaluated is the whole result:
+
+| split | AUROC |
+| --- | --- |
+| random 5-fold over entries | 0.708 ± 0.025 |
+| grouped by molecule (no structure in both halves) | 0.705 ± 0.023 |
+| grouped by warhead (held-out chemotypes) | 0.632 ± 0.065 |
+| **grouped by target (held-out proteins)** | **0.612 ± 0.059** |
+
+The second row is the one to look at. Deduplicating structures and then
+splitting at random — the usual precaution — changes nothing, because what
+leaks is not the molecule. It is the target: some proteins are simply easier to
+degrade, the model learns which rows belong to them, and a random split hands
+it those rows at test time. **The honest number for a target nobody has
+degraded is 0.61**, and 0.61 is a weak prior, not a prediction.
+
+Within a target the corpus already knows, it does better — AR-V7 0.80, BTK
+0.80, CDK6 0.86, BRD4 0.71, HDAC6 0.53 — which is the case a chemist is usually
+in. Both numbers ship in `docs/model.json`, and the page shows whichever
+applies to the target in the box: the within-target figure when it has one, the
+held-out figure when it does not. The score sorts as a tiebreaker and never
+above an alert.
+
+## Linking to PROTAC-DB 4.0
+
+PROTAC-DB 4.0 is the obvious next source: 15,502 PROTAC entries over 10,725
+unique molecules, 722 warheads, 4,049 linkers, 175 E3 ligands, with DC50/Dmax,
+cellular activity, Kd, permeability and PK, plus molecular glues and XTACs.
+
+It is not shipped here and cannot be. Its download agreement grants a
+"personal, non-transferable, non-exclusive" licence and § 2.4 forbids
+redistributing the raw data, with derivative data "limited to internal use only
+by yourself". This repository publishes a public page; PROTAC-8K is CC BY 4.0
+and can be, so that is what the shelf is built from.
+
+The route that does work is bring-your-own: everything on the page already runs
+in a worker in your browser, so a download of your own never leaves your
+machine. That ingest is not built yet.
+
 ## What this does not do
 
 The limitations are the point of the exercise, so they get their own section.
@@ -274,12 +369,18 @@ The limitations are the point of the exercise, so they get their own section.
   independently drawn parent — a compound name must be a substructure of that
   drug, a chemotype name must match a diagnostic SMARTS. It earned its keep
   immediately by catching a misdrawn piperazine in the palbociclib reference.
-- **Precedent is per piece, not per pairing.** The bench can tell you that a
-  linker appears in 42 degraders and that pomalidomide appears in 2,059. It
-  cannot tell you whether anyone has put *those two together*, because
-  `data/components.json` ships a count per piece and not the per-degrader
-  table. Regenerating `data/decomposed.json` from the corpus would answer it;
-  that file is 2 MB and is not redistributed here.
+- **The degradation labels are coarse and second-hand.** They are high/low
+  calls derived from DC50 and Dmax, some of them inferred from experimental
+  prose rather than read off a number, and they come with the corpus rather
+  than from this repository. A DC50 of 99 nM and one of 1 nM are the same
+  label.
+- **Precedent is limited to what decomposed.** 7,491 of 8,636 entries; the
+  1,145 that did not are the same residue the decomposition always leaves —
+  branched and peptidic linkers, macrocycles, ligands bonded straight onto the
+  warhead scaffold.
+- **No pairing data for your own pieces.** A linker you drew yourself has no
+  precedent by construction, and the bench says "new pairing" rather than
+  pretending the silence means something.
 - **The disconnection named is the best one near the join, not a route.** It
   says "amide coupling, acid + amine" and, where the cut bond is not the bond
   anybody makes — an acylated pomalidomide, where the N-aryl bond is part of
@@ -307,6 +408,12 @@ python scripts/enumerate_space.py --sample 20000
 python scripts/build_demo_data.py     # the reel the Spin tab spins
 python scripts/build_library.py       # docs/library.json: the shelf the bench filters
 python scripts/make_reference.py      # docs/tests/reference.json: what the port is checked against
+
+# 5. pairings, targets and degradation labels (needs PROTAC-8K's entry index,
+#    which also ships in the DegradeMaster repository)
+git clone --depth 1 https://github.com/ABILiLab/DegradeMaster /tmp/dm
+python scripts/ingest_entries.py /tmp/dm/data/PROTAC/name.json
+python scripts/fit_degradation_model.py
 python -m http.server --directory docs    # open localhost:8000
 ```
 
@@ -346,6 +453,13 @@ Structures come from the **PROTAC-8K** set
 [PROTAC-DB 3.0](http://cadd.zju.edu.cn/protacdb/) exports, which ship their own
 warhead / linker / E3 decomposition alongside activity data — useful as an
 independent check on the decomposition, and as the route to a trained model.
+
+Pairings, targets, E3 ligase identities and degradation labels come from the
+**PROTAC-8K** entry index (CC BY 4.0,
+[doi:10.5281/zenodo.14715718](https://doi.org/10.5281/zenodo.14715718)), which
+derives in turn from PROTAC-DB 3.0. The pieces and the pairings are decomposed
+here; the labels, targets and ligase assignments are the corpus's own, and both
+citations travel with the data in `docs/pairs.json`.
 
 RDKit.js is vendored under `docs/vendor/` rather than loaded from a CDN, so the
 demo still draws molecules on a network that blocks one.

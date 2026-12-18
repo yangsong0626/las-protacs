@@ -28,6 +28,15 @@ async function init(id) {
   const res = await fetch('../library.json');
   LIB = await res.json();
   LASDesign.setLibrary(LIB);
+
+  // The pairing table and the model are what turn "this linker is popular"
+  // into "this linker has been put with this ligand, against these targets,
+  // and here is how those degraders did".
+  let pairs = null, model = null;
+  try { pairs = await (await fetch('../pairs.json')).json(); } catch (e) { pairs = null; }
+  try { model = await (await fetch('../model.json')).json(); } catch (e) { model = null; }
+  if (pairs) LASDesign.setPairs(pairs);
+  if (model) LASDesign.setModel(model);
   const chemotypes = {};
   for (const l of LIB.linkers) chemotypes[l.cls] = (chemotypes[l.cls] || 0) + 1;
   const families = {};
@@ -47,6 +56,11 @@ async function init(id) {
       if (l.span === null || l.span === undefined) return acc;
       acc[0] = Math.min(acc[0], l.span); acc[1] = Math.max(acc[1], l.span); return acc;
     }, [999, 0]),
+    targets: pairs ? LASDesign.targetList().slice(0, 300) : [],
+    corpus: pairs ? { entries: pairs.entries, decomposed: pairs.entries_decomposed,
+                      provenance: pairs.provenance } : null,
+    model: model ? { auroc: model.auroc, n: model.n_entries, highRate: model.high_rate,
+                     caveat: model.caveat, targets: (model.within_target || []).map(w => w.target) } : null,
   }, id);
 }
 
@@ -112,6 +126,17 @@ function selectLinkers(filter) {
   });
 }
 
+/* "Only linkers somebody has used against my target" -- the filter a chemist
+ * reaches for first, and the one a per-piece count cannot support. */
+function restrictToTarget(linkers, options) {
+  const target = options && options.target;
+  if (!target) return linkers;
+  const keys = LASDesign.linkersForTarget(target);
+  if (!keys || !keys.size) return linkers;
+  const kept = linkers.filter(l => LASDesign.linkerMatchesTarget(l.s, keys));
+  return kept.length ? kept : linkers;
+}
+
 function selectE3s(indices) {
   if (!indices || !indices.length) return LIB.e3s;
   return indices.map(i => LIB.e3s[i]).filter(Boolean);
@@ -119,9 +144,18 @@ function selectE3s(indices) {
 
 /* Build rows for a set of (linker, E3) pairs against one warhead, reporting
  * progress and stopping if the page asks it to. */
+function ensurePairIndexes(id) {
+  for (const kind of ['e3s', 'linkers']) {
+    if (LASDesign.pairIndexReady(kind)) continue;
+    post('progress', { phase: 'matching the shelf against the pairing table', done: 0, total: 1 }, id);
+    LASDesign.buildPairIndex(kind);
+  }
+}
+
 function runPairs(warhead, pairs, options, id, funnel) {
   const rows = [];
   const limit = options.limit || 400;
+  const target = options.target || null;
   let built = 0, refusedUnrepairable = 0;
   for (let i = 0; i < pairs.length && rows.length < limit; i++) {
     if (cancelled) break;
@@ -139,6 +173,16 @@ function runPairs(warhead, pairs, options, id, funnel) {
     row.e3Name = e3.name || null;
     row.e3Family = e3.family;
     row.e3Uses = e3.n;
+
+    // Pairing precedent, and what happened to the degraders that used it.
+    row.pair = LASDesign.pairing(row.linker, row.e3);
+    row.linkerRecord = LASDesign.pieceRecord(row.linker, 'linkers');
+    row.score = LASDesign.score(row, { chemotype: linker.cls, span: linker.span,
+                                       rotatable: linker.rot }, e3.family);
+    if (target && row.pair) {
+      const hit = (row.pair.targets || []).find(t => t[0] === target);
+      row.pairOnTarget = hit ? hit[1] : 0;
+    }
     rows.push(row);
     built++;
     if (i % 25 === 0) {
@@ -178,8 +222,13 @@ self.onmessage = async function (ev) {
           LASDesign.buildIndex(kind);
         }
       }
+      ensurePairIndexes(id);
       post('result', {
         decomposition: d,
+        pair: LASDesign.pairing(d.linker, d.e3),
+        linkerRecord: LASDesign.pieceRecord(d.linker, 'linkers'),
+        warheadRecord: LASDesign.pieceRecord(d.warhead, 'warheads'),
+        e3Record: LASDesign.pieceRecord(d.e3, 'e3s'),
         precedent: {
           warhead: LASDesign.precedent(d.warhead, 'warheads'),
           linker: LASDesign.precedent(d.linker, 'linkers'),
@@ -200,7 +249,8 @@ self.onmessage = async function (ev) {
     if (msg.type === 'scan') {
       // One warhead, one E3 ligand, the whole linker shelf that matches the
       // filter.  This is the linker walk: everything else is held fixed.
-      const linkers = selectLinkers(msg.filter);
+      ensurePairIndexes(id);
+      const linkers = restrictToTarget(selectLinkers(msg.filter), msg.options);
       const e3 = msg.e3Smiles ? { s: msg.e3Smiles, name: msg.e3Name || null, family: msg.e3Family || '', n: msg.e3Uses || 0, a2: msg.e3A2 || '?' } : null;
       const e3s = e3 ? [e3] : selectE3s(msg.e3Indices);
       const warheadEl = LASChem.SYMBOL[LASChem.attachmentAtoms(msg.warhead)[1]] || '?';
@@ -215,7 +265,8 @@ self.onmessage = async function (ev) {
     }
 
     if (msg.type === 'enumerate') {
-      const linkers = selectLinkers(msg.filter);
+      ensurePairIndexes(id);
+      const linkers = restrictToTarget(selectLinkers(msg.filter), msg.options);
       const e3s = selectE3s(msg.e3Indices);
       const warheadEl = LASChem.SYMBOL[LASChem.attachmentAtoms(msg.warhead)[1]] || '?';
       const pairs = LASDesign.attachmentSurvivors(warheadEl, linkers, e3s);

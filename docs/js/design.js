@@ -220,6 +220,170 @@ const LASDesign = (function () {
     return scored.slice(0, topN || 5);
   }
 
+
+  // ------------------------------------------------- pairings and activity
+  /* data/components.json counts pieces; docs/pairs.json counts *pairings*,
+   * built by decomposing the corpus entry by entry.  "Has anyone put this
+   * linker with this E3 ligand, and against what" is a different question
+   * from "is this linker popular", and it is the one a chemist asks. */
+  let PAIRS = null;
+  function setPairs(p) { PAIRS = p; }
+
+  /* Matching a shelf piece to a key in the pair table is not string equality.
+   *
+   * Two things are in the way.  The shelf was cut out of PROTAC-8K's 3D
+   * structures and this table out of the same release's SMILES, and they
+   * disagree at the glutarimide carbon of every CRBN ligand -- a 3D structure
+   * has a configuration whether or not the paper claimed one, and the corpus
+   * leaves that centre unspecified in 3,705 entries against 2 that specify it.
+   * And the RDKit that wrote the table canonicalises differently from the
+   * RDKit.js vendored here, so even identical molecules are spelt differently.
+   *
+   * So the table's keys are re-canonicalised here, in this browser, both with
+   * and without stereochemistry.  Built once per kind, lazily, because it
+   * costs a few seconds for the 2,662 linkers. */
+  const PAIR_INDEX = {};
+
+  function buildPairIndex(kind, onProgress) {
+    if (PAIR_INDEX[kind]) return PAIR_INDEX[kind];
+    const src = (PAIRS && PAIRS[kind]) || {};
+    const exact = new Map(), flat = new Map();
+    const keys = Object.keys(src);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const c = Chem.canonicalFragment(k);
+      if (c && !exact.has(c)) exact.set(c, k);
+      const f = flatKey(k);
+      if (f && !flat.has(f)) flat.set(f, k);
+      if (onProgress && i % 200 === 0) onProgress((i + 1) / keys.length);
+    }
+    PAIR_INDEX[kind] = { exact, flat };
+    if (onProgress) onProgress(1);
+    return PAIR_INDEX[kind];
+  }
+
+  function pairIndexReady(kind) { return !!PAIR_INDEX[kind]; }
+
+  /* Shelf spelling -> the spelling this table uses, or null. */
+  function translate(smiles, kind) {
+    const idx = PAIR_INDEX[kind];
+    if (!idx) return null;
+    const c = Chem.canonicalFragment(smiles);
+    if (c && idx.exact.has(c)) return { key: idx.exact.get(c), exact: true };
+    const f = flatKey(smiles);
+    if (f && idx.flat.has(f)) return { key: idx.flat.get(f), exact: false };
+    return null;
+  }
+
+  function pairing(linker, e3) {
+    if (!PAIRS) return null;
+    const l = translate(linker, 'linkers');
+    const e = translate(e3, 'e3s');
+    if (!l || !e) return { seen: 0 };
+    const hit = PAIRS.linker_e3[l.key + '||' + e.key];
+    if (!hit) return { seen: 0, stereoInsensitive: !(l.exact && e.exact) };
+    return {
+      seen: hit.n,
+      high: hit.high || 0,
+      low: hit.low || 0,
+      targets: hit.targets || [],
+      stereoInsensitive: !(l.exact && e.exact),
+    };
+  }
+
+  function pieceRecord(smiles, kind) {
+    if (!PAIRS) return null;
+    const t = translate(smiles, kind);
+    if (!t) return null;
+    const rec = PAIRS[kind][t.key];
+    return rec ? Object.assign({ stereoInsensitive: !t.exact }, rec) : null;
+  }
+
+  /* Shelf linkers the corpus has used against a named target. */
+  function linkersForTarget(target) {
+    if (!PAIRS) return null;
+    const keys = new Set();
+    for (const [smi, rec] of Object.entries(PAIRS.linkers)) {
+      if ((rec.targets || []).some(t => t[0] === target)) keys.add(smi);
+    }
+    return keys;
+  }
+
+  function linkerMatchesTarget(smiles, keys) {
+    if (!keys) return true;
+    const t = translate(smiles, 'linkers');
+    return !!(t && keys.has(t.key));
+  }
+
+  function targetList() {
+    if (!PAIRS) return [];
+    const counts = {};
+    for (const rec of Object.values(PAIRS.linkers)) {
+      for (const [t, n] of rec.targets || []) counts[t] = (counts[t] || 0) + n;
+    }
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }
+
+  // ------------------------------------------------------------- the model
+  /* Standardise, then a logistic regression -- the same arithmetic
+   * scripts/fit_degradation_model.py fitted, so no scikit-learn is needed
+   * here.  What the number is worth is carried with it: on a target nobody
+   * has degraded it separates high from low at AUROC 0.61, and the page says
+   * so rather than printing a bare probability. */
+  let MODEL = null;
+  function setModel(m) { MODEL = m; }
+  function model() { return MODEL; }
+
+  function modelFeatures(row, linkerDesc, e3Family) {
+    const p = row.properties;
+    const capped = row.linker.replace(/\[\*:\d\]/g, '[H]');
+    const lp = Chem.properties(capped);
+    const linkerHeavy = lp ? lp.heavy : null;
+    const f = {
+      mw: p.mw, clogp: p.clogp, tpsa: p.tpsa, hbd: p.hbd, hba: p.hba,
+      rotb: p.rotb, rings: p.rings, heavy: p.heavy,
+      linker_span: linkerDesc && linkerDesc.span !== null && linkerDesc.span !== undefined
+        ? linkerDesc.span : null,
+      linker_rot: linkerDesc ? linkerDesc.rotatable : null,
+      linker_heavy: linkerHeavy,
+      linker_frac: (linkerHeavy !== null && p.heavy) ? linkerHeavy / p.heavy : null,
+      is_vhl: e3Family === 'VHL' ? 1 : 0,
+    };
+    for (const c of (MODEL ? MODEL.chemotypes : [])) {
+      f['cls_' + c.replace(/ /g, '_').replace(/\//g, '_')] =
+        (linkerDesc && linkerDesc.chemotype === c) ? 1 : 0;
+    }
+    return f;
+  }
+
+  function score(row, linkerDesc, e3Family) {
+    if (!MODEL) return null;
+    const f = modelFeatures(row, linkerDesc, e3Family);
+    let z = MODEL.intercept;
+    for (let i = 0; i < MODEL.features.length; i++) {
+      const name = MODEL.features[i];
+      let v = f[name];
+      // A missing descriptor falls back to the training mean, which leaves
+      // that feature contributing nothing rather than guessing a value.
+      if (v === null || v === undefined || !isFinite(v)) v = MODEL.mean[i];
+      z += MODEL.coef[i] * (v - MODEL.mean[i]) / MODEL.scale[i];
+    }
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  /* What the score is worth for this chemist's target. */
+  function scoreQuality(target) {
+    if (!MODEL) return null;
+    const hit = target && (MODEL.within_target || []).find(w => w.target === target);
+    if (hit) {
+      return { auroc: hit.auroc, n: hit.n, basis: 'within ' + target,
+               note: 'measured on ' + hit.n + ' labelled ' + target + ' degraders' };
+    }
+    const g = MODEL.auroc.target;
+    return { auroc: g.mean, sd: g.sd, basis: 'held-out targets',
+             note: 'this target is not one the corpus has labelled data for' };
+  }
+
   // ------------------------------------------------------------ the funnel
   /* Element pairs decide the attachment rule, so a cross product can be
    * filtered before a single molecule is built -- the same factorisation the
@@ -319,6 +483,9 @@ const LASDesign = (function () {
     setLibrary, library,
     endProfile, joinChemistry, synthesis,
     precedent, buildIndex, indexReady, nearest, fingerprint, tanimoto,
+    setPairs, pairing, pieceRecord, buildPairIndex, pairIndexReady,
+    linkersForTarget, linkerMatchesTarget, targetList,
+    setModel, model, score, scoreQuality,
     attachmentSurvivors, buildRow, scoreRow, rank,
     toCSV, toSMI,
   };

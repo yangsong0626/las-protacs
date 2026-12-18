@@ -171,6 +171,9 @@
   input[type=range]{flex:1;accent-color:var(--linker)}
   input[type=number]{width:5.2rem;background:var(--rail);color:#dfe4ec;border:1px solid var(--edge);
     border-radius:7px;padding:.33rem .45rem;font-family:var(--mono);font-size:.74rem}
+  input[type=text]{width:100%;background:var(--rail);color:#dfe4ec;border:1px solid var(--edge);
+    border-radius:7px;padding:.38rem .5rem;font-family:var(--mono);font-size:.76rem}
+  input[type=text]:focus-visible{outline:2px solid var(--warhead);outline-offset:1px}
   .readout-sm{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .switch{display:flex;align-items:center;gap:.4rem;font-size:.78rem;margin-top:.4rem;cursor:pointer}
   .switch input{accent-color:var(--pass)}
@@ -318,6 +321,15 @@
             </div>
           </div>
           <div class="control">
+            <h3>Your target</h3>
+            <input type="text" id="target" list="target-options" autocomplete="off"
+                   placeholder="BRD4, BTK, AR-V7…">
+            <datalist id="target-options"></datalist>
+            <label class="switch"><input type="checkbox" id="only-target" checked>
+              <span>only linkers somebody has used against it</span></label>
+            <p class="note" id="corpus-note"></p>
+          </div>
+          <div class="control">
             <h3>E3 ligands</h3>
             <div id="e3-picker"></div>
             <label class="switch"><input type="checkbox" id="all-e3">
@@ -338,6 +350,7 @@
               <button class="primary" id="btn-run" type="button" disabled>Run</button>
             </div>
             <p class="note" id="run-label">Decompose a lead or check a warhead first.</p>
+            <p class="note" id="model-note"></p>
           </div>
         </div>
       </div>

@@ -57,6 +57,11 @@ const LASDesign = (function () {
     if (acyl && other.element === 'O') {
       return { bond, name: 'esterification', how: 'carboxylic acid + alcohol (Steglich); watch the ester in cells' };
     }
+    if (acyl && other.element === 'C' && other.aromatic) {
+      // An acyl carbon on an aromatic ring is a ketone, not an sp3 C-C bond.
+      return { bond, name: 'aryl ketone',
+               how: 'Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here' };
+    }
     const sulf = a.sulfonyl ? a : (b.sulfonyl ? b : null);
     if (sulf && (sulf === a ? b : a).element === 'N') {
       return { bond, name: 'sulfonamide formation', how: 'sulfonyl chloride + amine' };

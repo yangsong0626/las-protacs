@@ -57,6 +57,7 @@
 <script src="../vendor/RDKit_minimal.js"></script>
 <script src="../js/chem.js"></script>
 <script src="../js/decompose.js"></script>
+<script src="../js/design.js"></script>
 <script src="parity.js"></script>
 <script>
 (async function(){
@@ -70,7 +71,7 @@
   await new Promise(r => setTimeout(r, 30));
 
   const t0 = performance.now();
-  const { counts, failures } = window.runParity(ref, LASChem, LASDecompose, window.makeSameMolecule(RD));
+  const { counts, failures } = window.runParity(ref, LASChem, LASDecompose, window.makeSameMolecule(RD), LASDesign);
   const ms = Math.round(performance.now() - t0);
 
   state.textContent = failures.length

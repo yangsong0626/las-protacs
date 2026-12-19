@@ -63,7 +63,7 @@
     };
   }
 
-  function runParity(ref, Chem, Decomp, sameMolecule) {
+  function runParity(ref, Chem, Decomp, sameMolecule, Design) {
     const failures = [];
     const counts = { cases: 0, decompositions: 0, checks: 0 };
 
@@ -113,6 +113,24 @@
             check(sameFlags(Chem.flags(p), c.flags), 'flags', where +
               '\n  js     ' + JSON.stringify(Chem.flags(p)) + '\n  python ' + JSON.stringify(c.flags));
           }
+          if (c.synthesis) {
+            const syn = Design.synthesis(c.warhead, c.linker, c.e3);
+            check(!!syn, 'synthesis present', where);
+            if (syn) {
+              for (const side of ['warheadJoin', 'e3Join']) {
+                const pyKey = side === 'warheadJoin' ? 'warhead_join' : 'e3_join';
+                const got = syn[side], want = c.synthesis[pyKey];
+                check(got.bond === want.bond, 'synthesis.' + side + '.bond',
+                  where + ' js ' + got.bond + ' python ' + want.bond);
+                check(got.name === want.name, 'synthesis.' + side + '.name',
+                  where + '\n  js     ' + got.name + '\n  python ' + want.name);
+                check(got.how === want.how, 'synthesis.' + side + '.how',
+                  where + '\n  js     ' + got.how + '\n  python ' + want.how);
+              }
+              check(sameList(syn.notes, c.synthesis.notes), 'synthesis.notes', where);
+            }
+          }
+
           const alerts = Chem.newAlerts(smi, [c.warhead, c.linker, c.e3]);
           check(sameList(alerts, c.new_alerts), 'new_alerts', where +
             '\n  js     ' + JSON.stringify(alerts) + '\n  python ' + JSON.stringify(c.new_alerts));
@@ -172,6 +190,7 @@ if (typeof require !== 'undefined' && require.main === module) {
   const fs = require('fs');
   const Chem = require('../js/chem.js');
   const Decomp = require('../js/decompose.js');
+  const Design = require('../js/design.js');
   const initRDKit = require('../vendor/RDKit_minimal.js');
   const ref = JSON.parse(fs.readFileSync(path.join(__dirname, 'reference.json'), 'utf8'));
 
@@ -179,7 +198,7 @@ if (typeof require !== 'undefined' && require.main === module) {
     Chem.setRDKit(RD);
     Decomp.setRDKit(RD);
     const sameMolecule = module.exports.makeSameMolecule(RD);
-    const { counts, failures } = module.exports.runParity(ref, Chem, Decomp, sameMolecule);
+    const { counts, failures } = module.exports.runParity(ref, Chem, Decomp, sameMolecule, Design);
     console.log(`${counts.cases} cases, ${counts.decompositions} decompositions, ${counts.checks} field comparisons`);
     console.log(`failures: ${failures.length}`);
     const byLabel = {};

@@ -9,6 +9,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C(=O)NCCN2CCC(C(=O)N(C)CC3(COc4ccc(OCCOCCOCCN5CCN(c6ccc(Nc7ncc8c(C)c(C(C)=O)c(=O)n(C9CCCC9)c8n7)nc6)CC5)cc4)CC3)CC2)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1421.8,
     "clogp": 7.36,
@@ -47,6 +60,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](C)NC(=O)[C@H]2C[C@H](O)CN2C(=O)[C@@H](NC#CCN2CCN(C(=O)C3(C(=O)N4CCC[C@@H](c5cc(Oc6ccc(NC(=O)Nc7cc(C(C)(C)C)nn7-c7ccc8ncccc8c7)c(F)c6)ccn5)C4)CC3)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1240.5,
     "clogp": 9.56,
@@ -73,6 +99,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(CCOCCOCCOc5cccc(CCCCCCOc6cc(OS(=O)(=O)F)cc7c6C(=O)N([C@@H]6CCC(=O)NC6=O)C7=O)c5)CC4)cn3)nc2n(C2CCCC2)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1110.2,
     "clogp": 5.97,
@@ -98,6 +137,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCNNC(=O)c1ccc(N2CCC(N3CCN(CCCCCCSc4ccc5c(c4F)C(=O)N([C@@H]4CCC(=O)NC4=O)C5=O)CC3)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "S\u2013C",
+     "name": "no standard disconnection",
+     "how": "this bond is the reason the attachment rule refuses it"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 735.9,
     "clogp": 3.81,
@@ -119,6 +171,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(CCC(=O)Nc2nc3ccc(N4CCN(CCCCC(=O)N[C@H](C(=O)N5C[C@H](O)[C@H](F)[C@H]5C(=O)NCc5ccc(-c6scnc6C)cc5)C(C)(C)C)CC4)cc3s2)cc1OC",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 957.2,
     "clogp": 6.37,
@@ -140,6 +205,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cn1ncc(Cl)c1-c1ccc(C(=O)N[C@@H]2CN[C@H](NCCCNC(=O)CCCCCCNC(=O)COc3ccc4c(c3)C(=O)N([C@H]3CCC(=O)NC3=O)C4=O)C[C@H]2c2cccc(F)c2)s1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 932.5,
     "clogp": 3.79,
@@ -166,6 +244,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H](NC(=O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H](NC(=O)CCCCCCCCCCNCCCCONC(=O)c1ccc(NC(=O)NCc2cccnc2)cc1)C(C)(C)C)c1ccc(C#N)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 896.1,
     "clogp": 6.19,
@@ -191,6 +282,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1NCCCCCCCNC(=O)CCc1ccc(NCCCCCCNC(=O)C[C@@H]2N=C(c3ccc(Cl)cc3)c3c(sc(C)c3C)-n3c(C)nnc32)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1244.1,
     "clogp": 11.21,
@@ -218,6 +322,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(c1cc(-c2ccc(N3CCN(C(=O)CCCCCCCCc4cn([C@@H]5CCCN(C(=O)CCOCCOCCOCCOCCOCCOCCC(=O)N[C@@H](C(=O)N6C[C@H](O)C[C@H]6C(=O)NCc6ccc(-c7scnc7C)cc6)C(C)(C)C)C5)nn4)CC3)nc2)cc(C(=O)NCc2c(C)cc(C)[nH]c2=O)c1C)C1CCOCC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1626.1,
     "clogp": 8.8,
@@ -245,6 +362,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)n1cnc2c(NCc3nc4cc(F)c(OCCCN5CCN(C(=O)CCNC(=O)Cc6ccc(F)c7c6C(=O)N([C@@H]6CCC(=O)NC6=O)C7=O)CC5)cc4[nH]3)nc(N3CCOCC3)nc21",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 940.0,
     "clogp": 2.07,
@@ -268,6 +398,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(C#N)CC2)C(C)(C)C)c(NCCCCNC(=O)CCN2CCC(C3CCC4(CC3)CCN(c3ccc(C(=O)N[C@H]5C(C)(C)[C@H](Oc6ccc(C#N)c(Cl)c6)C5(C)C)cc3)CC4)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1281.1,
     "clogp": 10.56,
@@ -295,6 +438,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)(C)[C@H](NC(=O)COCCOCCOCCN1CCC(n2cc(CN3CCN(c4nc(N5CCOCC5)nc(-n5c(C(F)F)nc6ccccc65)n4)CC3)nn2)CC1)C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(-c2cncs2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1169.4,
     "clogp": 3.52,
@@ -331,6 +487,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C(=O)CCOCCc1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1)c1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 960.1,
     "clogp": 6.81,
@@ -388,6 +557,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NCC(=O)NCCCCCCCCCCC(=O)N[C@H](C(=O)c2cccc(CNc3nc(OC4CCN(C)CC4)nc4c(C(C)C)cnn34)c2)C(C)(C)C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1248.6,
     "clogp": 8.5,
@@ -417,6 +599,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC(C)(C)C(=O)C(=O)N1CCCC[C@H]1C(=O)O[C@H](CCc1ccc(OC)c(OC)c1)c1cccc(OCC(=O)NCCCCCCNC(=O)COc2c(OC)cc(CCCC(=O)NCCCCCc3ccc4c(c3F)C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)cc2OC)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1305.5,
     "clogp": 7.97,
@@ -454,6 +649,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(-c2ocnc2C(=O)NCCCc2cn(CCCCCCC#C[C@H](NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(C)=O)C(C)(C)C)c3ccc(-c4scnc4C)cc3)nn2)cc1Cl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 940.6,
     "clogp": 6.71,
@@ -478,6 +686,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)(C)c1cc(NC(=O)Nc2ccc(-c3cn(CCCCc4cn(C(=O)CNc5cccc6c5C(=O)N([C@@H]5CCC(=O)NC5=O)C6=O)nn4)c4ncnc(N)c34)cc2)no1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 827.9,
     "clogp": 4.38,
@@ -513,6 +734,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC[C@H](C)[C@@H]([C@@H](CC(=O)N1CCC[C@H]1[C@H](OC)[C@@H](C)C(=O)N[C@H](C)[C@@H](O)c1ccc(CN(CC2CCNCC2)S(=O)(=O)c2ccc(S(=O)(=O)N(Cc3ccc(Cl)cc3)C3CCCC3)cc2)cc1)OC)N(C)C(=O)[C@@H](NC(=O)[C@H](C(C)C)N(C)CCOCCOCCOCCOCCOCCNc1cc(-c2scnc2C)ccc1CNC(=O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H](NC(=O)C1(F)CC1)C(C)(C)C)C(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 2034.1,
     "clogp": 10.46,
@@ -540,6 +774,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(C#N)CC2)C(C)(C)C)c(NCCCCNC(=O)COCC(=O)Nc2ccc(C(=O)N3CCC(Oc4ccc(C#N)c(Cl)c4)CC3)cc2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1063.7,
     "clogp": 5.7,
@@ -565,6 +812,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(COc1ccc(F)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)NCCCCCCCCCCCNc1ccc(-n2cc(NC(=O)c3coc(-c4ccnc(NCC5CC5)c4)n3)c(C(F)(F)F)n2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 985.0,
     "clogp": 7.67,
@@ -635,6 +895,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(NCCOCCOCCOCCOCCNC(=O)CCc2ccc(NC(=O)NCc3cccnc3)cc2)cc2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 789.9,
     "clogp": 2.4,
@@ -660,6 +933,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@H](N2Cc3c(C(=O)CCCCC(=O)NC4CCN(c5ccc(NC(=O)c6ccc(CN(C(=O)c7ccc8c(c7)OCC(=O)N8)C7CC7)cc6)cc5)CC4)cccc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 894.0,
     "clogp": 5.36,
@@ -683,6 +969,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(CCCCOc5cccc(NC(=O)CCC6CCN(C(=O)CCCCCOCCCCCOCCCCCNc7cccc8c7CN([C@@H]7CCC(=O)NC7=O)C8=O)CC6)c5)CC4)cn3)nc2n(C2CCCC2)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1277.6,
     "clogp": 10.3,
@@ -709,6 +1008,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(OCCOCCNC(=O)CN2CCC[C@@H](c3cn(CCCCCOc4ccc(Cn5ccc6ccc(C(=O)NO)cc65)cc4)nn3)C2)cc2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 920.0,
     "clogp": 3.81,
@@ -744,6 +1056,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C(=O)CCCOCCOCCN(C)Cn2nc(-c3ccc(Oc4ccc(F)cc4F)cc3)c(C(N)=O)c2N)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1002.2,
     "clogp": 5.7,
@@ -771,6 +1096,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc2c(N[C@H](C)c3cccc(C(F)(F)F)c3)ncnc2cc1NCCC(=O)N(C)CCOCCOCCOCCNc1cccc2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 878.9,
     "clogp": 4.65,
@@ -806,6 +1144,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C2CCN(C3CN(CCNC(=O)Cc4ccc(CNc5nc(OC6CCN(C)CC6)nc6c(C(C)C)cnn56)c(N(C)C)c4)C3)CC2)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 933.1,
     "clogp": 3.03,
@@ -840,6 +1191,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(N(C)C)CC2)C(C)(C)C)N2CCC(NC(=O)n3cc(-c4ccc5c(c4)C(c4ccc(Cl)cc4)=NC4(CC4)c4nnc(C)n4-5)cn3)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1066.7,
     "clogp": 6.79,
@@ -866,6 +1230,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "NCc1ccc(-n2c(-c3cccnc3N)nc3ccc(-c4cccc(OCCCNC(=O)COc5cccc6c5CN([C@H]5CCC(=O)NC5=O)C6=O)c4)nc32)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 765.8,
     "clogp": 3.92,
@@ -889,6 +1266,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NC(=O)COCCOCCN2CCN(CC(=O)N3CCC(c4nc5ccccc5s4)CC3)CC2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(C#N)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1011.3,
     "clogp": 3.81,
@@ -914,6 +1304,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2C(=O)c3ccc(N4CC(N5CCN(C(=O)c6ccc(N(CC(F)(F)F)S(=O)(=O)[C@@H]7C[C@@H]8O[C@H]7C(c7ccc(O)cc7)=C8c7ccc(O)cc7)cc6)CC5)C4)cc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 941.0,
     "clogp": 3.99,
@@ -937,6 +1340,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2cccc(OCc3cn(CNC(=O)CCOCCOCCNc4cccc5c4C(=O)N([C@H]4CCC(=O)NC4=O)C5=O)nn3)c2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1100.2,
     "clogp": 5.49,
@@ -998,6 +1414,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@H](NC(=O)CCOCCOCCOc2ccnc(N3CCN(c4cnnc(-c5ccccc5O)c4)CC3)c2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 922.1,
     "clogp": 4.61,
@@ -1021,6 +1450,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H](NC(=O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H](NC(=O)CCCCCCCCC(=O)N1CCC([C@H]2O[C@@H](n3c[n+](Cc4ccc(F)cc4)c4c(=O)[nH]c(N)nc43)[C@H](O)[C@@H]2O)CC1)C(C)(C)C)c1ccc(C2CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 999.2,
     "clogp": 4.01,
@@ -1045,6 +1487,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NCCCC(=O)N2CCN(c3ccc(N4C(=S)N(c5cnc(C#N)c(C(F)(F)F)c5)C(=O)C45CCC5)cc3F)CC2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1104.2,
     "clogp": 6.43,
@@ -1071,6 +1526,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cc(NS(=O)(=O)c2ccc(CN3CCN(CCNC(=O)CCCCCCCNC(=O)COc4cc5c(cc4F)C(=O)N([C@H]4CCC(=O)NC4=O)C5)CC3)cc2)c(Nc2ccc(I)cc2F)n(C)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1114.0,
     "clogp": 4.65,
@@ -1097,6 +1565,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCCCCCCCC(=O)c1ccc2c(c1F)C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)NCc1ccc2c(=O)n(CC3(O)CCN(C(=O)C[C@@H](c4ccccc4)C(F)(F)F)CC3)cnc2c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 931.0,
     "clogp": 5.65,
@@ -1131,6 +1612,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(C#CCOCCCCCc2nc(N)n(-c3cc4c(nn3)-c3ccccc3CCC4)n2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 917.1,
     "clogp": 5.62,
@@ -1154,6 +1648,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCCC(=O)c1cc2c(cc1F)C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)NCC(=O)N1CCN(c2ccc(/C=N/NC(=O)c3c(-c4ccc(O)cc4)sc4cc(O)ccc34)cc2)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 901.9,
     "clogp": 4.1,
@@ -1178,6 +1685,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@H](N2C(=O)c3ccc(C(=O)CCCCCCCC(=O)N4CCN(C5CCN(c6nonc6/C(=N\\O)Nc6ccc(F)c(Br)c6)CC5)CC4)cc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 878.8,
     "clogp": 4.35,
@@ -1201,6 +1721,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccc(NC(=O)CCCc2cn(CC(=O)NCCOCCNC(=O)CO[C@H](NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(C#N)CC3)C(C)(C)C)c3ccc(-c4scnc4C)cc3)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1217.4,
     "clogp": 4.5,
@@ -1262,6 +1795,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N1CCc2c(c(-c3cccc4cc(-c5ccc(C(=O)N6CCC7(CCC([C@@H]8CCCN(C(=O)CCCC(=O)NCC#CCN9CCN(CC#CN[C@H](C(=O)N%10C[C@H](O)C[C@H]%10C(=O)N[C@H](C)c%10ccc(-c%11scnc%11C)cc%10)C(C)(C)C)CC9)C8)CC7)CC6)nc5)ncc34)nn2C2CCOCC2)C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1445.9,
     "clogp": 9.21,
@@ -1287,6 +1833,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CN1CCN(c2ccc(-c3noc(C(F)(F)F)n3)cc2)CC1)NCCOCCOCCOCCOCCNc1ccc(F)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 848.8,
     "clogp": 1.71,
@@ -1334,6 +1893,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C#CCCCCCCCCNC(=O)CCC(=O)N2CCN(c3ccc(O)c(O)c3)CC2)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 715.8,
     "clogp": 2.84,
@@ -1357,6 +1929,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(-c2scnc2C)cc1C(=O)c1ccc(/C=N/NC(=O)c2c(-c3ccc(O)cc3)sc3cc(O)ccc23)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 887.1,
     "clogp": 6.54,
@@ -1415,6 +2000,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](OCCOc1ccc(/C=N/NC(=O)c2c(-c3ccc(O)cc3)sc3cc(O)ccc23)cc1)c1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 919.1,
     "clogp": 6.9,
@@ -1442,6 +2040,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1cnn2c(NCc3ccccc3N(C)C)nc(OCCCN3CCN(CCCCCCOCCOCCOCCOCCOCCOCC(=O)c4ccc(F)c5c4C(=O)N([C@@H]4CCC(=O)NC4=O)C5=O)CC3)nc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1089.3,
     "clogp": 4.4,
@@ -1466,6 +2077,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc2nc(C)nc(N[C@H](C)c3cc(N)cc(C(F)(F)F)c3)c2cc1C1CCN(C(=O)CCCCCCCCC(=O)N(CCS)CC(=O)Nc2ccc3c(c2)C(=O)N([C@@H]2CCC(=O)NC2=O)C3=O)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1016.2,
     "clogp": 7.35,
@@ -1513,6 +2137,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(-c2scnc2C)cc1N1CCN(C(=O)CCCCc2ccc(C(=O)N[C@H]3C(C)(C)[C@H](Oc4ccc(C#N)c(Cl)c4)C3(C)C)cc2)CC1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1021.7,
     "clogp": 7.45,
@@ -1548,6 +2185,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc2nc(C)nc(N[C@H](C)c3cccc(C#N)c3C)c2cc1N1CCN(C(=O)CCCCCCCCCCC(=O)c2cccc3c2C(=O)N([C@@H]2CCC(=O)NC2=O)C3=O)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 869.0,
     "clogp": 7.13,
@@ -1583,6 +2233,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ccc(C(=O)NC2CC2)cc1-c1ccc(C(=O)c2ccc(CNCCCCCCCCC(=O)N[C@@H](C(=O)N3C[C@@H](O)C[C@@H]3C(=O)NCc3ccc(-c4scnc4C)cc3)C(C)(C)C)cc2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 953.3,
     "clogp": 8.85,
@@ -1608,6 +2271,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1cnn2c(NCc3cccc(C(=O)N4CCN(CC(=O)NCCCCNCC(=O)Nc5cccc6c5C(=O)N([C@H]5CCC(=O)NC5=O)C6=O)CC4)c3N(C)C)nc(OC3CCN(C)CC3)nc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 977.1,
     "clogp": 1.68,
@@ -1633,6 +2309,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccc(OCCOCCn2cc([C@@H]3CCCN(C(=O)CCCN4CCN(CCNC(=O)CCOCCOCCNC(=O)c5ncsc5-c5ccc([C@H](C)NC(=O)[C@@H]6C[C@@H](O)CN6C(=O)[C@@H](NC(C)=O)C(C)(C)C)cc5)CC4)C3)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1434.8,
     "clogp": 5.21,
@@ -1659,6 +2348,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC1=C(O)C(=O)C=C2C1=CC=C1[C@]2(C)CC[C@@]2(C)[C@@H]3C[C@](C)(CCOCCOCCOCCC(=O)N(C)CCN(C)c4cccc5c4CN([C@@H]4CCC(=O)NC4=O)C5=O)CC[C@@]3(C)CC[C@@]12C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 923.2,
     "clogp": 7.8,
@@ -1682,6 +2384,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cc(Nc2nc(NCc3ccc(F)cc3F)nc3c2cnn3C2CCN(Cc3ccc(C(=O)N4CCN(CCC5CCN(CC6CN(c7cc(-c8scnc8C)ccc7CNC(=O)[C@@H]7C[C@@H](O)CN7C(=O)[C@@H](NC(=O)C7(F)CC7)C(C)(C)C)C6)CC5)CC4)cc3)CC2)n[nH]1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1336.6,
     "clogp": 8.37,
@@ -1709,6 +2424,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(OCCCCCCCCCCCCCNCc2cn(CCOCCOCCC(=O)N[C@H](C)CNc3nccc(-c4cn(C(C)C)nc4-c4cc(Cl)cc(NS(C)(=O)=O)c4F)n3)nn2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1435.2,
     "clogp": 9.89,
@@ -1758,6 +2486,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@@H]1CC2(CCN(c3ccc(N(C)CCOCCOCCOCCOCCOCCNC(=O)COc4cccc5c4C(=O)N([C@H]4CCC(=O)NC4=O)C5=O)cc3)CC2)CN1c1ccc(C#N)c(Cl)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 972.5,
     "clogp": 4.21,
@@ -1782,6 +2523,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccc(OCCCCCCCCCCCCn2cc(C(=O)N3CCN(CCCCCCCCCNc4cc5c(cc4F)C(=O)N([C@H]4CCC(=O)NC4=O)C5=O)CC3)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1120.4,
     "clogp": 9.35,
@@ -1809,6 +2563,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CC(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1OCCCCOCCCCOCCCCCC(=O)N[C@H](C(=O)N1C[C@@H](O)C[C@@H]1C(=O)NCc1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1029.7,
     "clogp": 9.06,
@@ -1835,6 +2602,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC(=O)N1CCN(c2nc(C3CCN(CCC(=O)NCCOCCOCCNc4cc(-c5scnc5C)ccc4CNC(=O)[C@H]4C[C@@H](O)CN4C(=O)[C@@H](NC(=O)C4(F)CC4)C(C)(C)C)CC3)nc3c(F)c(-c4cc(O)cc5ccccc45)c(Cl)cc23)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1264.9,
     "clogp": 7.88,
@@ -1862,6 +2642,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C#CCN(CCCCC(=O)Nc1cccc2c1CN([C@@H]1CCC(=O)NC1=O)C2=O)CCN(C)c1ccc(C(=O)c2ccc(-c3cc(C(=O)NC4CC4)ccc3C)cc2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 807.0,
     "clogp": 5.73,
@@ -1883,6 +2676,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC(C)(C)C(=O)C(=O)N1CCCC[C@H]1C(=O)O[C@H](CCc1ccc(OC)c(OC)c1)c1cccc(CC(=O)OCCOCCCOCC(=O)c2cccc3c2C(=O)N([C@H]2CCC(=O)NC2=O)C3=O)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 968.1,
     "clogp": 5.1,
@@ -1929,6 +2735,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC1(Oc2ccc3[nH]nc(-c4cc(C#CCCCCNC(=O)CCOCCC(=O)c5ccc6c(c5)CN([C@@H]5CCC(=O)NC5=O)C6=O)ncn4)c3c2)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 731.8,
     "clogp": 4.03,
@@ -1952,6 +2771,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(N2CCN(C3CCN(c4nc(N5CCOCC5)nc(-n5c(C(F)F)nc6ccccc65)n4)CC3)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1014.2,
     "clogp": 4.82,
@@ -1975,6 +2807,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC1(C)[C@H](NC(=O)c2ccc(N3CCC4(CCC(N5CCC(NC(=O)CNc6ccc7c(c6)C(=O)N([C@H]6CCC(=O)NC6=O)C7)CC5)CC4)CC3)cc2)C(C)(C)[C@H]1Oc1ccc(C#N)c(Cl)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 931.6,
     "clogp": 6.81,
@@ -2042,6 +2887,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)NCCOCCNC(=O)[C@@H](c1ccc(C(=O)N(C)CCOCCOCCCN[C@H](C(=O)N3C[C@H](O)C[C@H]3C(=O)N[C@@H](C)c3ccc(C4CC4)cc3)C(C)(C)C)cc1)N1CCOCC1)c1nnc(C)n1-2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1263.0,
     "clogp": 6.73,
@@ -2080,6 +2938,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)CCOCCOCCOCCOCCNCc2nc(N3CCOCC3)nc(-n3c(C(F)F)nc4ccccc43)n2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1022.2,
     "clogp": 3.77,
@@ -2115,6 +2986,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CN(CCOCCOCC(=O)Nc1ccc2c(c1)C(=O)N([C@H]1CCC(=O)NC1=O)C2)CCN(C)c1ccc(C(=O)N2CCC(n3nc(-c4ccc(Oc5ccccc5)cc4)c4c(N)ncnc43)CC2)cn1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "SNAr",
+     "how": "electron-poor heteroaryl halide + amine, base only"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 965.1,
     "clogp": 4.54,
@@ -2171,6 +3055,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(CCOCCOCCOc5cccc(N6CCC(C(=O)N7CCN(C(=O)CCOCCOCCOCCOCCOCCNc8ccc9c(c8F)C(=O)N([C@@H]8CCC(=O)NC8=O)C9=O)CC7)CC6)c5)CC4)cn3)nc2n(C2CCCC2)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1416.6,
     "clogp": 4.8,
@@ -2196,6 +3093,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(CCNC(=O)c1ccc(-c2ccc3c(c2)C(=O)N([C@@H](C(=O)Nc2nccs2)c2ccccc2O)C3)cn1)CC(=O)c1ccc2c(c1)CN([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 840.9,
     "clogp": 3.94,
@@ -2219,6 +3129,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)CCOCCN2CCC[C@H]2COc2cc(N)cc(CCOCCOCC#Cc3ccc(C4=N[C@@H](Cc5nccs5)c5nnc(C)n5-c5sc(C)c(C)c54)cc3)c2)C(C)(C)C)c(F)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1268.6,
     "clogp": 8.68,
@@ -2245,6 +3168,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1c(-c2ccc(O)cc2)n(Cc2ccc(NC3CN(C(=O)COCCOCCOCCOCCOCC(=O)c4cc5c(cc4F)C(=O)N([C@H]4CCC(=O)NC4=O)C5)C3)cc2)c2ccc(O)cc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 936.0,
     "clogp": 4.56,
@@ -2302,6 +3238,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCCCCNC(=O)CNc1cccc2c1C(=O)N([C@H]1CCC(=O)NC1=O)C2)NCCCCCC(=O)N1CCN(C(=O)c2ccc(N(CC(F)(F)F)S(=O)(=O)[C@@H]3C[C@H]4O[C@@H]3C(c3ccc(O)cc3)=C4c3ccc(O)cc3)cc2)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1155.3,
     "clogp": 5.46,
@@ -2328,6 +3277,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1cnn2c(NCc3cc(OCCCN4CCN(C(=O)CCOCCOCCNc5ccc6c(c5)C(=O)N([C@@H]5CCC(=O)NC5=O)C6)CC4)ccc3N(C)C)nc(OC3CCN(C)CC3)nc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 967.2,
     "clogp": 3.61,
@@ -2352,6 +3314,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(OCCCCCCCCC(=O)Nc2nc3ccccc3s2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 821.1,
     "clogp": 7.09,
@@ -2375,6 +3350,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](NCCCCCN1CCN(c2nc(N)n(-c3cc4c(nn3)-c3ccccc3CCC4)n2)CC1)c1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 918.2,
     "clogp": 4.44,
@@ -2401,6 +3389,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CNc1cc(Nc2cc(C)cc(C(=O)N3CCN(CC4CN(c5c(F)ccc6c5C(=O)N([C@@H]5CCC(=O)NC5=O)C6=O)C4)CC3)c2)nn2c(C(N)=O)cnc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 751.8,
     "clogp": 1.36,
@@ -2425,6 +3426,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CO[C@H]1/C=C/C=C(C)C(=O)/N=C2\\CC(=O)C(CCNC(=O)CCCCC(=O)c3cc(-c4scnc4C)ccc3CNC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(C#N)CC3)C(C)(C)C)=C(C[C@@H](C)C[C@H](OC)[C@H](O)[C@@H](C)/C=C(\\C)[C@H]1OC(N)=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1207.5,
     "clogp": 5.96,
@@ -2450,6 +3464,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@H](O)CN2C(=O)[C@@H](NC#CCNC(=O)CCCCCCCOc2nc(N)n(-c3cc4c(nn3)-c3ccccc3CCC4)n2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 902.1,
     "clogp": 5.31,
@@ -2474,6 +3501,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ccc(NC(=O)c2cccc(C(F)(F)F)c2)cc1N1Cc2cnc(Nc3ccc(N4CCN(Cc5cn(C(=O)NOCCCNCCOCCOCCC(=O)c6cccc7c6C(=O)N([C@H]6CCC(=O)NC6=O)C7=O)nn5)CC4)nc3)nc2N(C)C1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1215.2,
     "clogp": 4.86,
@@ -2500,6 +3540,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(O)c2c(=O)cc(-c3ccc(CCCCCCOCCCN[C@@H](C(=O)N4C[C@@H](O)C[C@@H]4C(=O)N[C@H](C)c4ccc(-c5scnc5C)cc4)C(C)(C)C)cc3)oc2c1C1=CCN(C)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 948.2,
     "clogp": 8.68,
@@ -2567,6 +3620,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@H](N2Cc3cc(NC(=O)OCCOc4cn(CCCOc5ccc(Cn6ccc7ccc(C(=O)NO)cc76)cc5)nn4)c(F)cc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 754.7,
     "clogp": 3.4,
@@ -2590,6 +3656,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncoc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)COCCOCCOCCNC(=O)CCc2ccc(Nc3ncc4c(n3)-c3ccccc3NC(=O)N4)cc2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 961.1,
     "clogp": 4.72,
@@ -2615,6 +3694,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CNC(=O)c1ccccc1Nc1nc(Nc2ccc(N3CCN(C(=O)Cn4nc(C)c(/N=N/c5ccc(NCCCCCCCNc6cccc7c6C(=O)N([C@H]6CCC(=O)NC6=O)C7)cc5)c4C)CC3)cc2)ncc1Cl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1048.7,
     "clogp": 8.79,
@@ -2641,6 +3733,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CC(=O)N1CC[C@H](n2c(Nc3ccccc3)nc3cnc(Nc4ccc(C(=O)N5CCN(C(=O)CCCCCCCCCCC(=O)NCCCCCC(=O)N[C@H](C(=O)N6C[C@H](O)C[C@H]6C(=O)N[C@@H](C)c6ccc(C7CC7)cc6)C(C)(C)C)CC5)cc4)nc32)C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1232.6,
     "clogp": 9.38,
@@ -2668,6 +3773,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NCCCCNC(=O)/C=C/C(=O)N2CCN(C(=O)c3ccc(N(C)CCCN(C)C(=O)c4ccc([C@H]5C[C@@H](Nc6cnn(C)c(=O)c6Br)CN(C)C5)cc4)cc3)CC2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1376.5,
     "clogp": 5.61,
@@ -2718,6 +3836,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(CC(=O)N[C@@H](Cc2ccccc2)C(=O)N[C@@H](Cc2ccc(C(F)(F)P(=O)(O)O)cc2)C(=O)N[C@@H](CCCCNC(=O)c2ccc(C)c(Br)c2)C(=O)NCc2ccccc2C2CCN(C(=O)CN3CCN(CC4CN(c5ccc6c(c5)C(=O)N([C@@H]5CCC(=O)NC5=O)C6)C4)CC3)CC2)ccc1O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1541.5,
     "clogp": 6.32,
@@ -2755,6 +3886,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1C(=O)COCCCCOCCCCOc1c(C)[nH]c(/C=C2\\C(=O)Nc3ccc(S(=O)(=O)Cc4c(Cl)cccc4Cl)cc32)c1C)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1148.2,
     "clogp": 9.38,
@@ -2782,6 +3926,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2C(=O)c3ccc(NCCOCCOCCOC(=O)c4cc(Oc5ccc(NC(=O)Nc6ccc(Cl)c(C(F)(F)F)c6)cc5)ccn4)cc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 839.2,
     "clogp": 5.89,
@@ -2816,6 +3973,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(CCC#Cc1cnn(CCC(=O)NCCOCCOCCOCCOCCOCCC(=O)N[C@@H](C(=O)N2C[C@H](O)C[C@@H]2C(=O)N[C@@H](C)c2ccc(-c3scnc3C)cc2)C(C)(C)C)c1)CCOc1ccc(C(=O)c2c(-c3ccc(O)cc3)sc3cc(O)ccc23)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1341.7,
     "clogp": 8.33,
@@ -2843,6 +4013,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C(=O)CCOCC[C@H]2O[C@@H](n3cnc4c(=O)[nH]c(N)nc43)[C@H](O)[C@@H]2O)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 639.6,
     "clogp": -1.59,
@@ -2880,6 +4063,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](C)NC(=O)[C@H]2C[C@H](O)CN2C(=O)[C@@H](NC(=O)CCCCCCCCC(=O)N2CCN(Cc3ccccc3CN3CCN(S(=O)(=O)c4ccc(NC(=S)NCc5cccnc5)cc4)CC3)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1190.6,
     "clogp": 7.64,
@@ -2918,6 +4114,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCCCOc1cn(CCCCCOc2ccc(Cn3ccc4ccc(C(=O)NO)cc43)cc2)nn1)NCC#Cc1cc2c(cc1F)C(=O)N([C@H]1CCC(=O)NC1=O)C2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 832.9,
     "clogp": 4.27,
@@ -2941,6 +4150,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cc(Nc2nc(NCc3ccc(F)cc3F)nc3c2cnn3C2CCN(C(=O)c3ccc(OCCN(CCCCCCCC(=O)[C@H](NC(=O)[C@@H]4C[C@@H](O)CN4C(=O)[C@@H](NC(=O)C4(C#N)CC4)C(C)(C)C)c4ccc(-c5scnc5C)cc4)C(C)C)cc3)CC2)n[nH]1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1292.6,
     "clogp": 10.05,
@@ -2968,6 +4190,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCOCCOCCOCCOCCOCCn1cc(CNC(=O)CCCCCCCCCC(=O)c2cccc3c2C(=O)N([C@H]2CCC(=O)NC2=O)C3)nn1)NCCCOC(=O)N[C@@H](Nc1ncccn1)C(Cl)(Cl)Cl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1139.5,
     "clogp": 4.35,
@@ -2994,6 +4229,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CN1c2ccc(F)cc2C(=O)N2CCc3c([nH]c4ccc(OCC5CCN(C6CCN(c7cccc8c7C(=O)N([C@@H]7CCC(=O)NC7=O)C8=O)CC6)CC5)cc34)[C@@H]21",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 773.9,
     "clogp": 4.61,
@@ -3015,6 +4263,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C(=O)O)cc1OCc1ccc(NC(=O)COCCOCCOCCOc2ccc3c(c2)CN([C@@H]2CCC(=O)NC2=O)C3=O)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 705.7,
     "clogp": 2.8,
@@ -3038,6 +4299,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Nc1ccccc1NC(=O)c1ccc(CNC(=O)OCc2cn(C(=O)CCCCCCOc3ccc(F)c4c3C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 768.8,
     "clogp": 3.75,
@@ -3072,6 +4346,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@H](NC(=O)C2(F)CC2)C(C)(C)C)N2CCN(C(=O)CCCN3CCC(c4cccc(-c5ccc(N6CCN(C)CC6)c(NC(=O)c6c[nH]c(=O)cc6C(F)(F)F)c5)c4)CC3)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1208.4,
     "clogp": 7.41,
@@ -3111,6 +4398,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2C(=O)c3cc(OS(=O)(=O)F)cc(NCCOCCOCCOCCOCCOCCC(=O)N4CCN(c5nn(Cc6ccc(Cl)cc6Cl)c6ccccc56)CC4)c3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1006.9,
     "clogp": 3.62,
@@ -3135,6 +4435,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](NCCCCNC(=O)CN1CCN(C(=O)CCC(=O)N2CCN(C(=O)n3cc(C(=O)N4CCC([C@@H]5CCNc6c(C(N)=O)c(-c7ccc(Oc8ccccc8)cc7)nn65)CC4)nn3)CC2)CC1)c1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1391.7,
     "clogp": 4.22,
@@ -3163,6 +4476,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(CCCCOc5ccc(C(=O)NCCOCCCN[C@H](C(=O)N6C[C@H](O)C[C@H]6C(=O)N[C@@H](C)c6ccc(C(C)(C)C)cc6)C(C)(C)C)cc5)CC4)cn3)nc2n(C2CCCC2)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1126.5,
     "clogp": 7.81,
@@ -3190,6 +4516,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(C)[nH]c(=O)c1CNC(=O)c1c(C)n(C(=O)N2CCN(CC(=O)NCCCNC(=O)CO[C@H](NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(N(C)C)CC3)C(C)(C)C)c3ccc(-c4scnc4C)cc3)CC2)c2ccccc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1149.4,
     "clogp": 2.94,
@@ -3218,6 +4557,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1NCCCCOCC(=O)N(C)CC1(COc2n[nH]c3cc(-c4cnn(CC(=O)Nc5ccc(C)c(C(F)(F)F)c5)c4)ccc23)CC1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1126.3,
     "clogp": 8.04,
@@ -3245,6 +4597,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1nc(C)c(-c2ccc([C@H](C)NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC#CCCCCC(=O)N(Cc3ccc(NCc4cn(CCCn5nc(-c6ccc(Cl)cc6)c6c(N)ncnc65)nn4)cc3)[C@H](C(=O)NC(C)(C)C)C(C)C)C(C)(C)C)cc2)s1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1209.0,
     "clogp": 9.4,
@@ -3272,6 +4637,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1cnn2c(NCc3ccc(OCC4(CN(C)C(=O)CCCCNc5ccc6c(c5)C(=O)N([C@@H]5CCC(=O)NC5=O)C6)CC4)cc3)nc(OC3CCN(C)CC3)nc12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 835.0,
     "clogp": 4.99,
@@ -3293,6 +4671,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N(C)[C@@H](C)C(=O)N[C@H](C(=O)N1C[C@@H](Oc2cccc(OCC(=O)NCCCCCNc3cccc4c3C(=O)N([C@H]3CCC(=O)NC3=O)C4)c2)C[C@H]1C(=O)N[C@@H]1CCCc2ccccc21)C1CCCCC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1003.2,
     "clogp": 4.7,
@@ -3317,6 +4708,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C#Cc1ccc([C@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)COCCOCCOCCNCN2C[C@@H]3C[C@H]2CN3C(=O)c2ccc(N3CCC4(CC3)C[C@H](C)N(c3ccc(C#N)c(Cl)c3)C4)cc2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1062.8,
     "clogp": 4.94,
@@ -3343,6 +4747,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CC(=O)N1CC[C@H](n2c(Nc3ccccc3)nc3cnc(Nc4ccc(CN5CCN(C(=O)COCCOCCOCCOCCOCC(=O)[C@H](NC(=O)[C@@H]6C[C@@H](O)CN6C(=O)[C@@H](NC(C)=O)C(C)(C)C)c6ccc(-c7scnc7C)cc6)CC5)cc4)nc32)C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1270.5,
     "clogp": 5.37,
@@ -3369,6 +4786,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(N2CC[C@H](OCCCN3CCN(C(=O)COCCOCCNC(=O)CN[C@H](C(=O)N4C[C@H](O)C[C@H]4C(=O)N[C@H](C)c4ccc(-c5scnc5C)cc4)C(C)(C)C)CC3)[C@@H](C)C2)ccc1NC(=O)c1cccc(-c2ccn[nH]2)n1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1163.5,
     "clogp": 4.92,
@@ -3395,6 +4825,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(-c2scnc2C)cc1NCC(=O)NCCCCCCN[C@@H]1CC[C@@H](Nc2ccc(Nc3cc4c(N5CCC(CO)CC5)nc(Nc5ccc(F)cc5)nc4cn3)nc2)CC1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1184.5,
     "clogp": 7.92,
@@ -3422,6 +4865,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Nc1ncc(-c2ccc(S(=O)(=O)N3CCN(Cc4cn(C(=O)NCCOCCOCCOCCOCCOCCOCCNc5ccc6c(c5)C(=O)N([C@H]5CCC(=O)NC5=O)C6=O)nn4)CC3)cc2)nc1C(=O)Nc1cccnc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1127.2,
     "clogp": 0.64,
@@ -3449,6 +4905,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)C(=O)CCCCCCCCCCN2CCN(S(=O)(=O)c3ccc(N(C)CCCN(C)C(=O)c4ccc([C@H]5C[C@@H](Nc6cnn(C)c(=O)c6Br)CN(C)C5)cc4)cc3)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013S",
+     "name": "no standard disconnection",
+     "how": "this bond is the reason the attachment rule refuses it"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1412.6,
     "clogp": 8.71,
@@ -3475,6 +4944,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC[C@H](NC(=O)[C@@H]1[C@H]2CCC[C@H]2CN1C(=O)[C@@H](NC(=O)[C@@H](NC(=O)c1cnc(C2CCN(C(=O)CCCCCCCCCNc3cc(-c4scnc4C)ccc3CNC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(C#N)CC3)C(C)(C)C)CC2)cn1)C1CCCCC1)C(C)(C)C)C(=O)C(=O)NC1CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1453.9,
     "clogp": 8.23,
@@ -3513,6 +4995,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H]1[C@H](C)CC[C@@]2(OCCOCCOCCOCCOCCOCCN[C@H](C(=O)N3C[C@H](O)C[C@H]3C(=O)N[C@@H](C)c3ccc(C4CC4)cc3)C(C)(C)C)CC[C@@]3(C)C(=CC[C@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@H]12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1062.5,
     "clogp": 9.58,
@@ -3537,6 +5032,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CC(=O)N1CCN(c2nc(OCCNC(=O)CCCCCCCCCCC(=O)c3cccc4c3C(=O)N([C@H]3CCC(=O)NC3=O)C4=O)nc3c(F)c(-c4cc(O)cc5ccccc45)c(Cl)cc23)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 974.5,
     "clogp": 7.46,
@@ -3583,6 +5091,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC#CCOCCCCCCc2ccc(Nc3nc(-c4cccc(NC(=O)c5ccc(C(C)(C)C)cc5)c4C)cn(C)c3=O)cc2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1047.4,
     "clogp": 10.4,
@@ -3618,6 +5139,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2C(=O)c3ccc(N4CCN(C(=O)CCc5ccc(C(=O)Nc6cc(C(=O)NO)ccc6Cl)cc5)CC4)cc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 687.1,
     "clogp": 2.39,
@@ -3642,6 +5176,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Nc1ncc(-c2ccc(N3CCC(NC(=O)CCCNc4cccc5c4C(=O)N([C@@H]4CCC(=O)NC4=O)C5=O)CC3)cc2F)cc1-c1ccc2c(c1)CCNC2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 772.8,
     "clogp": 3.8,
@@ -3666,6 +5213,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cccc(CN2C(=O)c3cc(-c4nc(Nc5ccnc(C6CCN(CCCc7cc8c(cc7F)C(=O)N([C@H]7CCC(=O)NC7=O)C8)CC6)c5)ncc4C)cn3C[C@H]2C)n1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 825.0,
     "clogp": 5.85,
@@ -3687,6 +5247,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)N2CCN(CCCN3CCC(c4ccc(-c5ccc(C(=O)N6CCC[C@@H](n7nc(-c8ccc(Oc9ccccc9)cc8)c8c(N)ncnc87)C6)cc5)cc4)CC3)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1290.6,
     "clogp": 10.44,
@@ -3714,6 +5287,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(CCCCCCNC(=O)c1ccc(N2CCN(C(=O)CCCCCCCCCCCC(=O)Nc3ccc4c(c3)C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)CC2)cc1)NO",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 830.0,
     "clogp": 4.85,
@@ -3739,6 +5325,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2[C@@H](F)[C@@H](O)CN2C(=O)[C@@H](NC(=O)CCCCCCCCN2CCN(C(=O)CCCCCc3ccc(-c4csc(N5C[C@@H](C)OC[C@H]5C)n4)cc3)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1043.4,
     "clogp": 8.59,
@@ -3763,6 +5362,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(CC(=O)N[C@@H](Cc2ccccc2)C(=O)N[C@@H](Cc2ccc(C(F)(F)P(=O)(O)O)cc2)C(=O)N[C@@H](CCCCNC(=O)c2ccc(C)c(Br)c2)C(=O)NCc2ccc(CCCCCCC(=O)c3cccc4c3C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)cc2)ccc1O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1389.3,
     "clogp": 7.87,
@@ -3790,6 +5402,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(C(=O)CCCC(=O)NCC(=O)N2CCN(c3ccc(-n4cc(NC(=O)c5coc(-c6ccncc6)n5)c(C(N)=O)n4)cc3)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1128.3,
     "clogp": 4.13,
@@ -3815,6 +5440,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(CCNC(=O)n1cc(COc2cccc(Cc3cnc(NC(=O)CSc4nc(C)cc(C)n4)s3)c2)nn1)CC(=O)N[C@@H](C(=O)N1C[C@H](O)C[C@@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1066.3,
     "clogp": 5.72,
@@ -3906,6 +5544,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cn1cc2c3c(c[nH]c3c1=O)CN(c1ncc(F)cc1F)c1cc(C(=O)NCCOc3cc(O)cc(OC[C@@H]4CCCN4CCCCOCCC(=O)c4cc5c(cc4F)C(=O)N([C@H]4CCC(=O)NC4=O)C5)c3)c(CS(C)(=O)=O)cc1-2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1123.2,
     "clogp": 5.73,
@@ -3931,6 +5582,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CC(=O)Nc1cccc(Nc2nc(Nc3ccc([C@@H]4CCCN(C(=O)/C(C#N)=C/C(C)(C)N(C)CCCCNC(=O)CNc5ccc6c(c5)C(=O)N([C@@H]5CCC(=O)NC5=O)C6)C4)cc3OC)ncc2C(F)(F)F)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1033.1,
     "clogp": 6.75,
@@ -3967,6 +5631,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2C(=O)c3cccc(C(=O)COCCOCCCCCOc4ccc(-c5ccc6c(c5)C(=O)N([C@@H](C(=O)Nc5nccs5)c5ccccc5)C6)cn4)c3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 870.9,
     "clogp": 5.41,
@@ -3990,6 +5667,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1nnc2n1-c1ccc(-c3ccc(C(=O)NCCOCCC(=O)c4cccc5c4C(=O)N([C@@H]4CCC(=O)NC4=O)C5)cc3)cc1[C@H](Nc1ccc(Cl)cc1)CC2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 786.3,
     "clogp": 5.78,
@@ -4022,6 +5712,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(N2CCC(C(=O)N3CCC(C(=O)Nc4cc(O)cc(OCCNC(=O)c5cc6c(cc5CS(C)(=O)=O)-c5cn(C)c(=O)c7[nH]cc(c57)CN6c5ncc(F)cc5F)c4)CC3)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1387.6,
     "clogp": 7.05,
@@ -4070,6 +5773,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(NCCOCCC(=O)N2CCC(CN3CCN(C4CCN(c5ccc(-n6cc(NC(=O)c7coc(-c8ccnc(NCC(F)(F)F)c8)n7)c(CN)n6)cc5)CC4)CC3)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1351.6,
     "clogp": 6.99,
@@ -4097,6 +5813,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCOC(=O)c1[nH]c2cc(Cl)ccc2c1[C@@H](C(=O)NC(C)(C)C)N(Cc1cc(F)c(F)c(F)c1)C(=O)c1ccc(CCCCCCCCC(=O)c2cccc3c2C(=O)N([C@@H]2CCC(=O)NC2=O)C3=O)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 996.5,
     "clogp": 9.27,
@@ -4121,6 +5850,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)NCCCCC(=O)NCc1ccc(C3CCN(CCOCCOCCOCC(=O)N[C@H](C(=O)N4C[C@H](O)C[C@H]4C(=O)N[C@@H](C)c4ccc(C5CC5)cc4)C(C)(C)C)CC3)cc1)c1nnc(C)n1-2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1232.0,
     "clogp": 8.27,
@@ -4159,6 +5901,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)Nc1cc(-n2ccc3cc(C#N)cnc32)ncc1CN1CCN(C(=O)CCCCCC(=O)c2ccc3c(c2)CN([C@H]2CCC(=O)NC2=O)C3=O)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 743.9,
     "clogp": 4.35,
@@ -4191,6 +5946,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C(=O)CCCOCCN(C)C[C@]23CCC(C)(C)C[C@@H]2[C@H]2C(=O)C=C4[C@@]5(C)C=C(C#N)C(=O)C(C)(C)[C@@H]5CC[C@@]4(C)[C@]2(C)CC3)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1075.5,
     "clogp": 9.63,
@@ -4215,6 +5983,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(C#N)CC2)C(C)(C)C)C(=O)CCCCCCC(=O)NCCc2ccc(-c3ccc4c(c3)C(=O)N([C@@H](C(=O)Nc3nccs3)c3ccccc3)C4)cc2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1130.4,
     "clogp": 8.8,
@@ -4242,6 +6023,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc2nc(C)nc(N[C@H](C)c3cc(N)cc(C(F)(F)C(C)(C)O)c3)c2cc1NCCOCC(=O)c1cccc2c1C(=O)N([C@H]1CCC(=O)NC1=O)C2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 759.8,
     "clogp": 4.64,
@@ -4266,6 +6060,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@]1(OCCCN2CCN(CCCCCCOCCOCC(=O)Nc3cc(OS(=O)(=O)F)cc4c3C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)CC2)CCC(c2ccc(Cl)cc2)=C(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(N[C@H](CCN5CCOCC5)CSc5ccccc5)c(S(=O)(=O)C(F)(F)F)c4)cc3)CC2)C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1658.3,
     "clogp": 8.82,
@@ -4292,6 +6099,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(Nc2ncc3c(n2)-c2ccc(Cl)cc2C(c2c(F)cccc2OC)=NC3)ccc1OC[C@@H]1CCCN1CCCCOCCC(=O)c1ccc2c(c1)CN([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 944.5,
     "clogp": 7.72,
@@ -4315,6 +6135,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2Cc3cc(C(=O)CCCCNCc4ccc(N(C(=O)CCl)[C@@H](C(=O)NCCc5ccccc5)c5cccs5)cc4)ccc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 768.3,
     "clogp": 5.32,
@@ -4358,6 +6191,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1C(=O)CCCCCCCCCCNC(=O)c1sc(N/N=C(\\C)C(=O)OCOC(=O)C(C)(C)C)nc1-c1ccc(Cl)c(Cl)c1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1140.3,
     "clogp": 10.24,
@@ -4385,6 +6231,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C(=O)C(=O)CCCCCCCCCCN(C)CCCONC(=O)c2cc(Cc3n[nH]c(=O)c4ccccc34)ccc2F)cc1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1051.3,
     "clogp": 7.41,
@@ -4411,6 +6270,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CNc1nc(Nc2ccc(C3CCN(C(=O)CCCCCOc4cccc5c4C(=O)N([C@H]4CCC(=O)NC4=O)C5)CC3)cc2OC)ncc1Cl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 704.2,
     "clogp": 5.03,
@@ -4432,6 +6304,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CN1C(=O)N(c2ccc(C#N)c(C(F)(F)F)c2)C(=O)[C@]1(C)c1ccc(C(=O)N2CCN(C(=O)CCCCCCCCCCC(=O)NCCCCCC(=O)c3cccc4c3CN([C@@H]3CCC(=O)NC3=O)C4=O)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1037.1,
     "clogp": 7.4,
@@ -4457,6 +6342,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCc1nc(C(N)=O)c(Nc2ccc(OCCCCCOCCCOCC(=O)c3cccc4c3C(=O)N([C@H]3CCC(=O)NC3=O)C4=O)c(OC)c2)nc1NC1CCOCC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 829.9,
     "clogp": 3.74,
@@ -4503,6 +6401,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C#CCN(CCCCCCCC(=O)Nc1ccc(F)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)CCN(C)c1nc(-c2cccc(NS(=O)(=O)c3c(F)cccc3F)c2F)c(-c2ccnc(N)n2)s1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 989.0,
     "clogp": 5.96,
@@ -4526,6 +6437,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H]1C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]2[C@@H](OCCCCC(=O)NCCOCCOCCNc2cccc3c2C(=O)N([C@H]2CCC(=O)NC2=O)C3)C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 793.0,
     "clogp": 3.82,
@@ -4549,6 +6473,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H](N(Cc1ccc(F)cc1)C(=O)CN1C[C@]2(CCc3cc(N4CCC(N5CCN(CCC#Cc6c(F)ccc7c6C(=O)N([C@@H]6CCC(=O)NC6=O)C7=O)CC5)CC4)ccc32)OC1=O)C(F)(F)F",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 944.0,
     "clogp": 4.97,
@@ -4570,6 +6507,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)CCOCCCN2CCC[C@H]2COc2cc3nccc(Nc4ccc5scnc5c4)c3cc2S(=O)(=O)C(C)(C)C)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1039.4,
     "clogp": 8.04,
@@ -4594,6 +6544,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CNC(=O)c1cccc(Nc2cc(Nc3ccc(N4CCN(CC5CCN(CCC(=O)N[C@H](C(=O)N6C[C@H](O)C[C@@H]6C(=O)NCc6ccc(-c7scnc7C)cc6)C(C)(C)C)CC5)CC4)cn3)ncc2C(N)=O)c1OC",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1058.3,
     "clogp": 4.9,
@@ -4618,6 +6581,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(c1cc(-c2ccc(N(C)C3CCN(C(=O)CCOCCNc4cc5c(cc4F)C(=O)N([C@H]4CCC(=O)NC4=O)C5)CC3)cc2)cc(C(=O)NCc2c(C)cc(C)[nH]c2=O)c1C)C1CCOCC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 961.1,
     "clogp": 5.75,
@@ -4641,6 +6617,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)c1ccc([C@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)COCCCCc2ccc(C(=O)N[C@H]3C(C)(C)[C@H](Oc4ccc(C#N)c(Cl)c4)C3(C)C)cc2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 884.6,
     "clogp": 7.66,
@@ -4675,6 +6664,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCc1c(F)ccc2cc(O)cc(-c3ncc4c(N5C[C@H]6CC[C@@H](C5)N6)nc(OCCOCCOCCNc5cccc6c5C(=O)N([C@H]5CCC(=O)NC5=O)C6)nc4c3F)c12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 836.9,
     "clogp": 4.62,
@@ -4720,6 +6722,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(OCCOCCOCCN2CCN(Cc3ccc(C(=O)NCCNC(=O)C[C@@H]4N=C(c5ccc(Cl)cc5)c5c(sc(C)c5C)-n5c(C)nnc54)cc3)CC2)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1063.6,
     "clogp": 4.38,
@@ -4744,6 +6759,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=CCn1c(=O)c2cnc(Nc3ccc(OCC4(CN(C)C(=O)CCCCCC#Cc5cccc6c5CN([C@H]5CCC(=O)NC5=O)C6=O)CC4)cc3)nc2n1-c1cccc(C(C)(C)O)n1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "Sonogashira",
+     "how": "terminal alkyne + aryl halide (Pd/Cu)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 880.0,
     "clogp": 5.51,
@@ -4767,6 +6795,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C(=O)NO)cc1NCc1ccc(OCc2cn(CC(=O)NCC(=O)NCCCCCO[C@H](NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(N(C)C)CC3)C(C)(C)C)c3ccc(-c4scnc4C)cc3)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1109.3,
     "clogp": 3.85,
@@ -4806,6 +6847,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C#CCN(CCCCCC(=O)Nc1cccc2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2)CCN(C)[C@H]1OC[C@]23[C@H](O)C[C@@H](OC(C)=O)[C@]1(C)[C@@H]2C[C@@H](O)[C@]1(C)[C@@H]3C(=O)[C@@H](OC(C)=O)[C@]2(C)[C@H](c3ccoc3)C[C@H]3O[C@@]312",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1024.2,
     "clogp": 3.3,
@@ -4831,6 +6885,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc(C(=O)[C@@H](NC(=O)COCCOCCOCCOCC(=O)NCCNc2ccc3c(c2)C(=O)N([C@H]2CCC(=O)NC2=O)C3)C(C)(C)C)cc(OC)c1OCC(=O)NCCNC(=O)C[C@@H]1N=C(c2ccc(Cl)cc2)c2c(sc(C)c2C)-n2c(C)nnc21",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1282.9,
     "clogp": 4.29,
@@ -4868,6 +6935,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cn1cc(-c2ccccc2OC2CC2)c2cc(C(=O)NCc3ccc(C4CCN(CCCCCCCCN5CC(C(=O)c6cccc7c6C(=O)N([C@H]6CCC(=O)NC6=O)C7)C5)CC4)cc3)[nH]c2c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 934.2,
     "clogp": 7.1,
@@ -4891,6 +6971,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1[nH]c(/C=C2\\C(=O)Nc3ccc(S(=O)(=O)Cc4c(Cl)cccc4Cl)cc32)c(C)c1CO[P@@](=O)(O)NCCCCCC(=O)Nc1cc2c(cc1F)C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 957.8,
     "clogp": 6.35,
@@ -4915,6 +7008,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@@H](NCCNC(=O)COCCOCCOCCOCCOCCOc2ccc([C@H](C(=O)NCCCCCCCCNC(=O)C[C@@H]3N=C(c4ccc(Cl)cc4)c4c(sc(C)c4C)-n4c(C)nnc43)N3CCOCC3)cc2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1581.4,
     "clogp": 8.25,
@@ -4966,6 +7072,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COC(C)(C)CCC[C@@](C)(O)[C@@H]1CC[C@@]2(C)[C@@H]1[C@@H](OCCCNC(=O)CCCCC#CN[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(Cl)cc1)C(C)(C)C)C[C@@H]1[C@@]3(C)CC[C@H](O)C(C)(C)[C@H]3CC[C@@]12C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1037.9,
     "clogp": 9.9,
@@ -4990,6 +7109,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCN(CCOCCOCCOCCC(=O)c1ccc2c(c1F)C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)CCOc1ncccn1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 629.6,
     "clogp": 1.04,
@@ -5025,6 +7157,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC(C)(C)C(=O)C(=O)N1CCCC[C@H]1C(=O)O[C@H](CCc1ccc(OC)c(OC)c1)c1cccc(OCC(=O)NCCCCCCNC(=O)COc2c(OC)cc(CCC(=O)NCCOCCOCCOCCOCCOCCO[C@H](NC(=O)[C@@H]3C[C@@H](O)CN3C(=O)[C@@H](NC(=O)C3(C#N)CC3)C(C)(C)C)c3ccc(-c4scnc4C)cc3)cc2OC)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "Williamson ether synthesis",
+     "how": "alcohol + alkyl halide or mesylate"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1733.1,
     "clogp": 8.77,
@@ -5054,6 +7199,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCC(C)(C)C(=O)C(=O)N1CCCC[C@H]1C(=O)O[C@H](CCc1ccc(OC)c(OC)c1)c1cccc(OCC(=O)NCCCCNC(=O)COc2c(OC)cc(C(=O)N3CCN(C(=O)CCCNCC(=O)N[C@H](NC(=O)[C@@H]4C[C@@H](O)CN4C(=O)[C@@H](NC(C)=O)C(C)(C)C)c4ccc(-c5scnc5C)cc4)CC3)cc2OC)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1572.9,
     "clogp": 6.32,
@@ -5082,6 +7240,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1cc2c(Oc3ccc(NC(=O)C4(C(=O)Nc5ccc(F)cc5)CC4)cc3)ccnc2cc1OCCCCOCCCCOCCCCCC(=O)c1cc2c(cc1F)C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1004.1,
     "clogp": 8.49,
@@ -5107,6 +7278,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(N2CCN(C(=O)C3CCN(c4ccc5c(=O)n(CC6(O)CCN(C(=O)C[C@@H](C)c7ccccc7)CC6)cnc5c4)CC3)CC2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1115.4,
     "clogp": 5.55,
@@ -5131,6 +7315,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cc(C)c(CNC(=O)c2cc(-c3ccc(N4CCN(C(=O)CCCCn5cc(N6CCN(C(=O)CCCCOCCCCCOCCCCCCN[C@@H](NC(=O)[C@@H]7C[C@@H](O)CN7C(=O)[C@@H](NC(=O)C7(F)CC7)C(C)(C)C)c7ccc(-c8scnc8C)cc7)CC6)nn5)CC4)nc3)cc3c2cnn3C(C)C)c(=O)[nH]1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1535.0,
     "clogp": 9.44,
@@ -5171,6 +7368,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)N[C@@H](C)c1ccc(-c2scnc2C)cc1NCCOCCOCCOCCOCCNC(=O)CCC(=O)N1CCN([C@@H]2CC[C@H](Nc3ccc(Cl)cc3C(=O)Nc3ccc([N+](=O)[O-])cc3Cl)CC2)CC1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1295.4,
     "clogp": 7.22,
@@ -5209,6 +7419,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CN(C)C(=O)c1cc2cnc(Nc3ccc(C(=O)N4CCN(C(=O)CCCCCCCCCCCNCC(=O)Nc5cccc6c5CN([C@H]5CCC(=O)NC5=O)C6=O)CC4)cn3)nc2n1C1CCCC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 959.2,
     "clogp": 5.56,
@@ -5244,6 +7467,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NCCOCCOCCNC(=O)Cn2cc(CCN3CCN(S(=O)(=O)c4ccc(NC(=O)NCc5cccnc5)cc4)CC3)nn2)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@H](NC(=O)C2(F)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1173.4,
     "clogp": 2.52,
@@ -5272,6 +7508,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCCN(Cc1ccc(C(=O)NO)cc1)C(=O)Nc1ccc(OCCOCCn2cc(N3CCC(N4CCN(CCCCCSc5ccc(OC)c6c5C(=O)N([C@@H]5CCC(=O)NC5=O)C6=O)CC4)CC3)nn2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "S\u2013C",
+     "name": "no standard disconnection",
+     "how": "this bond is the reason the attachment rule refuses it"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1052.3,
     "clogp": 5.29,
@@ -5296,6 +7545,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2Cc3c(cccc3N3CCN(CCCN4CCC(c5cc(-c6c[nH]c(C(=O)N[C@H](CO)c7cccc(Cl)c7)c6)c(Cl)cn5)CC4)CC3)C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 827.8,
     "clogp": 5.0,
@@ -5328,6 +7590,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](C)NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)CCCCNC(=O)CCCCN2CCN(c3ccc(O[C@@H]4CC[C@@H](NC(=O)Nc5ccc(OC(F)(F)F)cc5)CC4)cc3)CC2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1104.4,
     "clogp": 8.48,
@@ -5355,6 +7630,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1cc(C(=O)NC2CCN(C(=O)CCCCNC(=O)CCCCNC(=O)CNc3cccc4c3C(=O)N([C@@H]3CCC(=O)NC3=O)C4=O)CC2)ccc1N1C(=O)[C@@H]2[C@H](C1=O)[C@@H]1C=C[C@H]2C1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 891.0,
     "clogp": 2.11,
@@ -5379,6 +7667,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@H](NC(=O)COCCCCCCOCCCCCCN2CCO[C@@H](COc3c(F)cc(N4C(=S)N(c5ccc(C#N)c(C(F)(F)F)c5)C(=O)C4(C)C)cc3F)C2)C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1211.4,
     "clogp": 9.25,
@@ -5416,6 +7717,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)N[C@H](C(=O)N1C[C@H](O)C[C@H]1C(=O)NCc1ccc(-c2scnc2C)cc1C(=O)C1CCN(S(=O)(=O)c2c(/C=C3\\SC(=O)NC3=O)cccc2-c2ccccc2)CC1)C(C)(C)C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013S",
+     "name": "no standard disconnection",
+     "how": "this bond is the reason the attachment rule refuses it"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 927.1,
     "clogp": 5.52,
@@ -5439,6 +7753,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C=C(F)C(=O)N1CCN(c2nc(CN3CCN(CCOCCOCCOCCOc4cc5c(c(OC)c4)C(=O)N([C@@H]4CCC(=O)NC4=O)C5)CC3)nc3c2CCN(c2cccc4cccc(Cl)c24)C3)C[C@@H]1CC#N",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1037.6,
     "clogp": 4.28,
@@ -5496,6 +7823,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C(Cn1cc(CN2CCN(c3nc(N4CCOCC4)nc(-n4c(C(F)F)nc5ccccc54)n3)CC2)nn1)NCCN1CCC(c2ccc3c(c2)C(=O)N([C@@H]2CCC(=O)NC2=O)C3=O)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 922.0,
     "clogp": 1.3,
@@ -5520,6 +7860,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCN(CCCCCCOc5cccc(N6CCN(CCCCCCOCCCCCOCCCCCC(=O)c7ccc8c(c7)CN([C@H]7CCC(=O)NC7=O)C8=O)CC6)c5)CC4)cn3)nc2n(C2CCCC2)c1=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1234.6,
     "clogp": 10.41,
@@ -5557,6 +7910,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COCCOC(=O)C1=C(C)NC2=C(C(=O)C[C@@H](c3ccccc3OC)C2)[C@H]1c1cccc(C(=O)OCCOCCOCCN[C@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(N(C)C)CC2)C(C)(C)C)c2ccc(-c3scnc3C)cc2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1162.4,
     "clogp": 5.86,
@@ -5585,6 +7951,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CNC(=O)c1ccccc1Nc1cc(Nc2cc(C)c(CCC(C)(C)C(=O)NCCCCCCCNc3ccc4c(c3)CN([C@@H]3CCC(=O)NC3=O)C4=O)cc2OC(C)C)ncc1C(F)(F)F",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 927.1,
     "clogp": 8.94,
@@ -5611,6 +7990,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H](NC(=O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H](NC(=O)CCCCCCCCCCNC(=O)Cc1ccc(N2C(=S)N(c3cnc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1)C(C)(C)C)c1ccc(C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1017.3,
     "clogp": 8.73,
@@ -5635,6 +8027,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C#Cc1c(F)ccc2cc(O)cc(-c3ncc4c(N5C[C@H]6CC[C@@H](C5)N6)nc(C(=O)NC5CCN(CCCCCCCCCOc6ccc7c(c6)C(=O)N([C@@H]6CCC(=O)NC6=O)C7=O)CC5)nc4c3F)c12",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 968.1,
     "clogp": 6.16,
@@ -5669,6 +8074,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc([C@H](NC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)C(=O)CCCNC(=O)CN2CCN(C(=O)C[C@H]3O[C@@H](n4c[n+](Cc5ccccc5)c5c(=O)[nH]c(N)nc54)[C@H](O)[C@@H]3O)CC2)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1112.3,
     "clogp": 0.55,
@@ -5695,6 +8113,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "O=C1CC[C@@H](N2Cc3c(OCCCCCCCCCCCNC(=O)c4ccc(-c5csc(N6CCOCC6)n5)c(F)c4)cccc3C2=O)C(=O)N1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 719.9,
     "clogp": 5.87,
@@ -5716,6 +8147,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CC(C)(C)[C@H](NC(=O)CCCCCCCCCCNC(=O)COc1cccc2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O)C(=O)c1ccc(C(=O)NO)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 747.8,
     "clogp": 3.63,
@@ -5740,6 +8184,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COC(=O)[C@H]1Cc2c([nH]c3ccccc23)[C@H](c2ccc(C(=O)NCc3cn(C4CCN(C(=O)CCCCCCC(=O)N[C@H](C(=O)N5C[C@H](O)C[C@H]5C(=O)N[C@@H](C)c5ccc(Cl)cc5)C(C)(C)C)CC4)nn3)cc2)N1C(=O)CCl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1110.2,
     "clogp": 6.47,
@@ -5765,6 +8222,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCc1ccc2c(c1)c(=O)c(C(=O)Nc1ccc(Oc3ncnc4cc(N5CCC(NC(=O)CCCCCCCCCC(=O)c6cccc7c6CN([C@H]6CCC(=O)NC6=O)C7=O)CC5)c(OC)cc34)c(F)c1)c(C)n2C",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1035.2,
     "clogp": 8.78,
@@ -5789,6 +8259,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(F)CC2)C(C)(C)C)c(C(=O)CCCCCCC(=O)Nc2ccc(NC(=O)C3(C(=O)Nc4cc(F)c(Oc5ccnc(-c6cnn(C)c6)c5)cc4F)CC3)cc2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1159.3,
     "clogp": 9.11,
@@ -5816,6 +8299,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cn1ncc(Cl)c1-c1cc(C(=O)N[C@@H]2CN[C@H](CC(=O)Nc3ccc(CC(=O)NCCCCNc4cccc5c4C(=O)N([C@@H]4CCC(=O)NC4=O)C5)cc3)C[C@H]2c2cccc(F)c2)oc1Cl",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 940.9,
     "clogp": 5.71,
@@ -5851,6 +8347,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CN(C)C/C=C/C(=O)Nc1cc2c(Nc3ccc(F)c(Cl)c3)ncnc2cc1C(=O)N[C@@H]1CC[C@@H](C(=O)NCCCCCNC(=O)COc2ccc3c(c2)CN([C@H]2CCC(=O)NC2=O)C3=O)CC1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "O\u2013C",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 953.5,
     "clogp": 4.75,
@@ -5875,6 +8384,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "COc1ccc(C(=O)CCOCCOCCOCCOCCOCCOCCOCCOCCOCCOCCNC(=O)C2=C(C#N)C(=O)c3cccc4c(Sc5ccc(Br)cc5)ccc2c34)c2c1C(=O)N([C@@H]1CCC(=O)NC1=O)C2=O",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "C-C bond, sp3",
+     "how": "usually built into the linker rather than formed at this join"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1218.1,
     "clogp": 5.19,
@@ -5900,6 +8422,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "NC(=O)CC[C@H](NC(=O)[C@@H]1CC[C@@H]2CCN(C(=O)CCCn3cc(C(=O)N4CCN(C(=O)COCCOCCOCCOCCOCCOCCNc5cc6c(cc5F)C(=O)N([C@H]5CCC(=O)NC5=O)C6=O)CC4)cn3)C[C@H](NC(=O)c3cc4cc(C(F)(F)P(=O)(O)O)ccc4[nH]3)C(=O)N21)C(=O)NC(c1ccccc1)c1ccccc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1637.6,
     "clogp": 2.45,
@@ -5926,6 +8461,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Nc1nc2c(ncn2[C@@H]2O[C@H](N3CCC(N4CCN(C(=O)CCOCCOCCC(=O)c5c(F)ccc6c5C(=O)N([C@@H]5CCC(=O)NC5=O)C6=O)CC4)CC3)[C@@H](O)[C@H]2O)c(=O)[nH]1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 866.9,
     "clogp": -1.88,
@@ -5964,6 +8512,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "C[C@H](NC(=O)[C@@H]1C[C@@H](O)CN1C(=O)[C@@H](NC#CCCCC(=O)NCCCOc1ccc(S(=O)(=O)F)cc1)C(C)(C)C)c1ccc(C(C)(C)C)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "alkyne alkylation",
+     "how": "terminal alkyne + alkyl halide, or a pre-built alkyne linker"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 728.9,
     "clogp": 4.5,
@@ -5985,6 +8546,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)Nc1ccc(/N=N/c3ccc(OCCOCCOCCOCCOCC(=O)N[C@H](C(=O)N4C[C@H](O)C[C@H]4C(=O)N[C@@H](C)c4ccc(C(C)C)cc4)C(C)(C)C)cc3)cc1)c1nnc(C)n1-2",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013O",
+     "name": "aryl ether formation",
+     "how": "phenol + aryl halide (SNAr or Cu/Pd)"
+    },
+    "e3_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling",
+     "how": "carboxylic acid + amine (HATU, EDC or T3P)"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1201.9,
     "clogp": 10.18,
@@ -6011,6 +8585,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "Cc1ncsc1-c1ccc(CNC(=O)[C@@H]2C[C@@H](O)CN2C(=O)[C@@H](NC(=O)C2(C#N)CC2)C(C)(C)C)c(C(=O)CCCCCCCCCCNC(=O)CCCCCn2cc(CCCn3cc(-c4ccc(NC(=O)Nc5cc(C(C)(C)C)on5)cc4)c4c(N)ncnc43)nn2)c1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "N\u2013C",
+     "name": "reductive amination or N-alkylation",
+     "how": "aldehyde + amine (NaBH(OAc)3), or alkyl halide/mesylate + amine"
+    },
+    "e3_join": {
+     "bond": "C\u2013C",
+     "name": "aryl ketone",
+     "how": "Friedel-Crafts acylation, or acid chloride + aryl organometallic; on a published ligand this ketone is usually bought, not formed here"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1303.6,
     "clogp": 10.75,
@@ -6038,6 +8625,19 @@
    "attachment_ok": true,
    "attachment_reason": null,
    "smiles": "CCCCCCCCCCCCCC(=S)NCCCC[C@H](NC(=O)CCOCCOCNc1cc2c(cc1F)C(=O)N([C@H]1CCC(=O)NC1=O)C2)C(=O)Nc1ccc(NC(=O)[C@H]2NC3(CCCCC3)[C@@]3(C(=O)Nc4cc(Cl)ccc43)[C@H]2c2cccc(Cl)c2F)cc1",
+   "synthesis": {
+    "warhead_join": {
+     "bond": "C\u2013N",
+     "name": "amide coupling, one bond in",
+     "how": "acylate the ligand amine with the linker acid; the N-aryl bond here is already in the ligand you buy"
+    },
+    "e3_join": {
+     "bond": "N\u2013C",
+     "name": "Buchwald-Hartwig amination",
+     "how": "aryl halide + amine (Pd), or SNAr if the ring is poor enough"
+    },
+    "notes": []
+   },
    "properties": {
     "mw": 1313.5,
     "clogp": 12.02,

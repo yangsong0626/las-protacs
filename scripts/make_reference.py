@@ -22,6 +22,7 @@ from lasprotacs.assemble import assemble
 from lasprotacs.decompose import decompose
 from lasprotacs.rules import attachment_ok, attachment_reason, new_alerts, repair_attachment
 from lasprotacs.score import developability, flags, properties
+from lasprotacs.synthesis import synthesis
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPONENTS = ROOT / "data" / "components.json"
@@ -65,6 +66,9 @@ def main() -> None:
         if ok:
             smi = assemble(w, l, e)
             case["smiles"] = smi
+            # The disconnection naming exists twice as well, so it is frozen
+            # here like every other field the browser recomputes.
+            case["synthesis"] = synthesis(w, l, e)
             if smi:
                 props = properties(smi)
                 case["properties"] = props.as_dict()

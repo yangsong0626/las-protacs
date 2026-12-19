@@ -19,8 +19,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -e . pytest
-      - run: pytest -q
+      - run: pip install -e ".[agent]" pytest
+      - name: library, agent interface and a real MCP handshake
+        run: pytest -q
 
   browser-port:
     runs-on: ubuntu-latest

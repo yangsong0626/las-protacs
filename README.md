@@ -330,6 +330,60 @@ The route that does work is bring-your-own: everything on the page already runs
 in a worker in your browser, so a download of your own never leaves your
 machine. That ingest is not built yet.
 
+## Using it from an agent
+
+The page is for a chemist. `lasprotacs.api` is for an agent: JSON in, JSON out,
+no file paths, deterministic ids. An MCP server sits on top of it, and the CLI
+and the tests call the same functions, so there is one implementation.
+
+```bash
+pip install -e ".[agent]"
+las-protacs-mcp            # stdio
+```
+
+```jsonc
+// in an MCP client's config
+{ "mcpServers": { "las-protacs": { "command": "las-protacs-mcp" } } }
+```
+
+| tool | what it is for |
+| --- | --- |
+| `shelf` | what can be built from, which ligases are covered, which targets have precedent, how the model scores under each split. The cold-start call. |
+| `decompose_degrader` | a whole degrader into warhead / linker / E3, with precedent and the two bonds somebody made |
+| `check_join` | would these three form bonds a chemist would make — and if not, the one-atom repair |
+| `propose_designs` | build and rank around a warhead, capped, with the refusals grouped by reason |
+| `lookup_precedent` | has anyone used these pieces, together or apart, against which targets, and did it work |
+| `plan_synthesis` | name the two disconnections and their reagents |
+| `assess_design` | properties, flags, alerts created by the join, degradation score |
+| `search_shelf` | list pieces by chemotype, span, usage or target |
+
+Three things are deliberate, and they are the difference between a library an
+agent can drive and one it gets stuck in.
+
+**A reason, never a bare null.** `attachment_ok` returning False tells an agent
+nothing it can act on. Every refusal carries the sentence that explains it —
+*"warhead-linker join is N–N: that makes a hydrazine"* — and the repair that
+rescues it. An agent told what is wrong fixes it and moves on; an agent handed
+`None` stops and asks the user.
+
+**A cap, and an account of what the cap hid.** A design run can build thousands
+of molecules; returning them would spend a context window on rows nobody reads.
+Each call returns a handful, the funnel counts for the rest, and the refusals
+grouped by reason — which is what lets an agent widen a filter on its own
+instead of guessing. Three designs come back in about 6 KB.
+
+**Limits attached to the numbers they qualify.** The degradation score ships
+inside an object that also carries the AUROC for the target you asked about and
+the sentence saying it is a weak prior. A description is read once; a number
+gets pasted into somebody's slide. So the caveat travels in the payload, where
+it cannot be stripped by accident.
+
+The server is tested the way a stranger's client would meet it:
+`tests/test_mcp_server.py` spawns it as a subprocess and speaks raw stdio
+JSON-RPC, because what breaks a server for somebody else's agent is the
+handshake, the schemas and the serialisation — none of which an in-process call
+touches.
+
 ## What this does not do
 
 The limitations are the point of the exercise, so they get their own section.
@@ -422,7 +476,8 @@ committed, so the library, the reel, the funnel and the reference set all
 rebuild without downloading anything.
 
 ```bash
-pytest                      # the library, including the molecules that earned each rule
+pip install -e ".[agent]"   # adds the MCP server
+pytest                      # the library, the agent interface, and the MCP handshake
 node docs/tests/parity.js   # the browser port against the library, field by field
 ```
 

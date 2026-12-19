@@ -1,0 +1,34 @@
+# Two suites, because there are two implementations of the same chemistry.
+#
+# pytest covers the Python library, including a test named after each molecule
+# that earned a rule.  parity.js replays the library's own answers through the
+# browser port and compares every field, so the page and the library cannot
+# quietly drift apart.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[agent]" pytest
+      - name: library, agent interface and a real MCP handshake
+        run: pytest -q
+
+  browser-port:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: the browser port must agree with the library, field by field
+        run: node docs/tests/parity.js

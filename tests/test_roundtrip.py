@@ -222,3 +222,160 @@ def test_repair_is_refused_when_it_would_break_the_ring():
     assert Chem.MolFromSmiles("c1ccn([*:2])c1") is not None
     assert mutate("c1ccn([*:2])c1", 2) is None
     assert mutate("C1CCN([*:2])CC1", 2) == ("C1CCC([*:2])CC1", "N→C")
+
+
+# ---------------------------------------------------------------------------
+# What the design bench found that the demo did not
+# ---------------------------------------------------------------------------
+# The bench enumerates a chemist's own warhead against the whole linker shelf
+# and ranks what comes back, which puts motifs in front of a reader that a
+# 14 x 22 x 8 reel never reached.
+
+
+JQ1_WARHEAD = "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H]([*:1])c1nnc(C)n1-2"
+POMALIDOMIDE = "O=C1CC[C@@H](N2C(=O)c3cccc([*:2])c3C2=O)C(=O)N1"
+ETHER_LINKER = "C(COCCOCCOCCOCCOCCOCC(=O)[*:2])O[*:1]"
+
+
+def test_an_imine_nitrogen_still_makes_an_n_o_acetal():
+    """JQ1's exit vector is a methine between an imine and a triazole.
+
+    Joining an ether-terminated linker there gives a carbon carrying both a
+    nitrogen and an alkoxy oxygen: an N,O-acetal in everything but the
+    oxidation state of the nitrogen.  The alert originally asked for [NX3],
+    which an imine nitrogen is not, so the combination ranked top of a sorted
+    design set with nothing against it.
+    """
+    product = assemble(JQ1_WARHEAD, ETHER_LINKER, POMALIDOMIDE)
+    assert product is not None
+    assert "N,O-acetal" in new_alerts(product, [JQ1_WARHEAD, ETHER_LINKER, POMALIDOMIDE])
+
+
+def test_widening_that_alert_does_not_flag_inherited_motifs():
+    """The widened pattern still only reports what the join created."""
+    piece = "O1CN(CC)C1"
+    assert new_alerts(piece, [piece, "C[*:1]", "C[*:2]"]) == []
+
+
+def test_jq1_keeps_its_configuration_through_a_decomposition():
+    """The warhead a chemist gets back has to be the warhead they put in.
+
+    The bond to the linker is the wedge that defines this stereocentre, so a
+    decomposition that cuts without carrying the wedge hands back a JQ1 with
+    no configuration at all -- and every design built on it is then a mixture
+    the chemist did not ask for.
+    """
+    degrader = assemble(JQ1_WARHEAD, "O=C(CC[*:1])NCCOCCOCCOCC(=O)[*:2]", POMALIDOMIDE)
+    d = decompose(degrader)
+    assert d is not None
+    centres = Chem.FindMolChiralCenters(
+        Chem.MolFromSmiles(d.warhead), includeUnassigned=True, useLegacyImplementation=False
+    )
+    assert centres, "the warhead came back without its stereocentre"
+    assert all(tag in ("R", "S") for _, tag in centres)
+
+
+def test_charges_survive_a_decomposition():
+    """A nitro group is a charge pair, and charges do not live in the atom
+    block.  A cut that drops them turns the nitrogen pentavalent, and the
+    whole degrader then reads as "does not decompose"."""
+    warhead = "O=C(Nc1ccc([*:1])cc1)c1ccc([N+](=O)[O-])o1"
+    d = decompose(assemble(warhead, "O=C(CC[*:1])NCCCCCC(=O)[*:2]", POMALIDOMIDE))
+    assert d is not None
+    assert "[N+]" in d.warhead and "[O-]" in d.warhead
+
+
+# ---------------------------------------------------------------------------
+# The agent interface
+# ---------------------------------------------------------------------------
+# lasprotacs.api is what the MCP server and the CLI both call.  These tests
+# pin the three properties an agent depends on and a human would not notice
+# were missing: a refusal explains itself, a cap is enforced and accounted
+# for, and the limits travel with the numbers.
+
+from lasprotacs import api  # noqa: E402
+
+WARHEAD = "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H]([*:1])c1nnc(C)n1-2"
+PEG_LINKER = "C(COCCOCCNC(=O)[*:1])[*:2]"
+
+
+def test_a_refusal_names_the_bond_and_offers_the_repair():
+    """An agent handed None asks the user; an agent told why can fix it."""
+    # A warhead whose exit vector is nitrogen, against a linker whose warhead
+    # end is also nitrogen: the join itself would be the hydrazine.
+    amine_warhead = "CC(=O)Nc1ccc(N[*:1])cc1"
+    amide_linker = "O=C(CC[*:2])N[*:1]"
+    out = api.check_join(amine_warhead, amide_linker, POMALIDOMIDE)
+    assert out["ok"] and out["allowed"] is False
+    assert "N\u2013N" in out["reason"] and "hydrazine" in out["reason"]
+    assert "warhead-linker" in out["reason"], "a refusal has to say which join"
+    # and the fix changes the linker, never the published exit vectors
+    if out["repair"]:
+        assert out["repair"]["linker"] != amide_linker
+        assert "[*:1]" in out["repair"]["linker"] and "[*:2]" in out["repair"]["linker"]
+        assert out["repair"]["product"], "a repair that cannot be assembled is not a repair"
+
+
+def test_a_malformed_piece_is_told_what_is_missing():
+    out = api.check_join(WARHEAD, "CCCC", POMALIDOMIDE)
+    assert out["ok"] is False
+    assert "attachment" in out["reason"]
+    assert "[*:1]" in out["hint"]
+    assert out["found"]["linker"] == []
+
+
+def test_designs_are_capped_and_the_cap_is_accounted_for():
+    """A tool that returns 400 rows spends a context window on rows nobody
+    reads.  What matters is that the ones it hides are counted."""
+    out = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, limit=5, build_cap=60)
+    assert out["ok"]
+    assert len(out["designs"]) <= 5
+    assert out["funnel"]["returned"] == len(out["designs"])
+    assert out["funnel"]["built"] >= out["funnel"]["returned"]
+    assert out["funnel"]["combinations_considered"] <= 60
+    # asking for more than the ceiling does not get more than the ceiling
+    big = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, limit=9999, build_cap=60)
+    assert len(big["designs"]) <= api.MAX_LIMIT
+
+
+def test_dropped_combinations_come_back_with_their_reason():
+    """This is what lets an agent widen a filter instead of guessing."""
+    out = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, build_cap=300,
+                              allow_repair=False, limit=3)
+    assert out["ok"]
+    for item in out["dropped"]:
+        assert item["count"] > 0
+        assert len(item["reason"]) > 10, "a reason an agent cannot act on is not a reason"
+
+
+def test_every_number_carries_what_it_cannot_tell_you():
+    """The caveat lives in the same object as the score, so it cannot be
+    stripped on the way to somebody's slide."""
+    out = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, limit=1, build_cap=40)
+    assert any("ternary" in s for s in out["limits"])
+    assert any("not a prediction" in s for s in out["limits"])
+    design = out["designs"][0]
+    if "degradation_model" in design:
+        model = design["degradation_model"]
+        assert "quality" in model and "auroc" in model["quality"]
+        assert "limit" in model and "0.61" in model["limit"]
+
+
+def test_a_warhead_without_an_exit_vector_is_refused_with_a_hint():
+    out = api.propose_designs(warhead="Cc1ccccc1")
+    assert out["ok"] is False
+    assert "[*:1]" in out["reason"]
+    assert "exit vector" in out["hint"]
+
+
+def test_design_ids_are_stable_across_calls():
+    """An agent refers back to design_x in a later turn without resending SMILES."""
+    a = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, limit=3, build_cap=40)
+    b = api.propose_designs(warhead=WARHEAD, e3=POMALIDOMIDE, limit=3, build_cap=40)
+    assert [d["id"] for d in a["designs"]] == [d["id"] for d in b["designs"]]
+
+
+def test_an_undecomposable_molecule_says_which_case_it_is():
+    out = api.decompose_degrader("CC(=O)Oc1ccccc1C(=O)O")
+    assert out["ok"] is False
+    assert "E3" in out["reason"] or "ligand" in out["reason"]

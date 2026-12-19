@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las Protacs — does the browser agree with the library?</title>
+<style>
+  :root{--ink:#0f1116;--panel:#171a21;--edge:#2e3440;--muted:#8b93a3;--pass:#3fb783;--fail:#e0565b;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:#dfe4ec;font:15px/1.55 system-ui,sans-serif}
+  .wrap{max-width:54rem;margin:0 auto;padding:2rem 1.1rem 4rem}
+  h1{font-size:1.4rem;margin:0 0 .3rem}
+  p{color:var(--muted);font-size:.86rem}
+  a{color:#8ab4ff}
+  .verdict{display:inline-block;font-family:var(--mono);font-weight:600;padding:.3rem .7rem;border-radius:6px;
+    color:#11141a;background:var(--muted)}
+  .verdict.pass{background:var(--pass)} .verdict.fail{background:var(--fail);color:#fff}
+  .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--edge);
+    border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin:1.2rem 0}
+  .count{background:var(--panel);padding:.6rem .8rem}
+  .count b{display:block;font-family:var(--mono);font-size:1.05rem;font-weight:500}
+  .count span{font-size:.72rem;color:var(--muted)}
+  pre{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:.7rem .8rem;
+    font-family:var(--mono);font-size:.72rem;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .fail-item{border-left:2px solid var(--fail);padding-left:.7rem;margin:.8rem 0}
+  .fail-item h3{font-family:var(--mono);font-size:.76rem;margin:0 0 .3rem;color:var(--fail)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Does the browser agree with the library?</h1>
+  <p>
+    The design bench re-implements assembly, the attachment rules, the alerts, the repair, the
+    property bands and the anchored decomposition in JavaScript, because a chemist is not going to
+    <code>pip install</code> anything. Two implementations of the same chemistry drift, and a drift
+    here is a number somebody trusts. So <code>scripts/make_reference.py</code> writes down what the
+    Python library answers for a seeded sample of real component triples, and this page replays the
+    same inputs through the browser code and compares every field.
+  </p>
+  <p>
+    Assembly is compared with <code>same_molecule()</code> rather than by string, because
+    <code>molzip</code> and the string splice disagree about the cyclohexane @/@@ convention and
+    agree about the compound. Flag wording is compared exactly and the numbers inside it to within
+    one unit: the vendored RDKit.js and the RDKit that wrote the reference are different builds, and
+    TPSA can differ in the last decimal.
+  </p>
+
+  <p id="state" class="verdict">running…</p>
+  <div class="counts" id="counts"></div>
+  <div id="failures"></div>
+
+  <p><a href="../index.html">back to the bench</a> &middot;
+     <a href="https://github.com/yangsong0626/las-protacs">source</a></p>
+</div>
+
+<script src="../vendor/RDKit_minimal.js"></script>
+<script src="../js/chem.js"></script>
+<script src="../js/decompose.js"></script>
+<script src="../js/design.js"></script>
+<script src="parity.js"></script>
+<script>
+(async function(){
+  const state = document.getElementById('state');
+  const RD = await window.initRDKitModule();
+  LASChem.setRDKit(RD);
+  LASDecompose.setRDKit(RD);
+  const ref = await (await fetch('reference.json')).json();
+
+  state.textContent = 'comparing ' + ref.cases.length + ' cases…';
+  await new Promise(r => setTimeout(r, 30));
+
+  const t0 = performance.now();
+  const { counts, failures } = window.runParity(ref, LASChem, LASDecompose, window.makeSameMolecule(RD), LASDesign);
+  const ms = Math.round(performance.now() - t0);
+
+  state.textContent = failures.length
+    ? failures.length + ' DISAGREEMENTS'
+    : 'the browser and the library agree on all ' + counts.checks + ' comparisons';
+  state.className = 'verdict ' + (failures.length ? 'fail' : 'pass');
+
+  const box = document.getElementById('counts');
+  const cells = [
+    [counts.cases, 'component triples replayed'],
+    [counts.decompositions, 'degraders decomposed'],
+    [counts.checks, 'field comparisons'],
+    [failures.length, 'disagreements'],
+    [ms + ' ms', 'to run, in this browser'],
+  ];
+  for (const [n, label] of cells) {
+    const d = document.createElement('div');
+    d.className = 'count';
+    d.innerHTML = '<b></b><span></span>';
+    d.querySelector('b').textContent = typeof n === 'number' ? n.toLocaleString('en-US') : n;
+    d.querySelector('span').textContent = label;
+    box.appendChild(d);
+  }
+
+  const fbox = document.getElementById('failures');
+  const byLabel = {};
+  for (const f of failures) (byLabel[f.label] = byLabel[f.label] || []).push(f);
+  for (const label of Object.keys(byLabel)) {
+    const wrap = document.createElement('div');
+    wrap.className = 'fail-item';
+    const h = document.createElement('h3');
+    h.textContent = label + ' — ' + byLabel[label].length;
+    wrap.appendChild(h);
+    for (const f of byLabel[label].slice(0, 5)) {
+      const pre = document.createElement('pre');
+      pre.textContent = f.detail;
+      wrap.appendChild(pre);
+    }
+    fbox.appendChild(wrap);
+  }
+})();
+</script>
+</body>
+</html>

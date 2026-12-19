@@ -11,5 +11,16 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["rdkit>=2023.3"]
 
+[project.optional-dependencies]
+# Only scripts/fit_degradation_model.py needs these; the library and the page
+# do not.
+model = ["scikit-learn>=1.3", "pandas>=2.0", "numpy>=1.24"]
+# The MCP server. lasprotacs.api needs none of this: it is plain JSON in and
+# JSON out, so a different transport can be written over it without the SDK.
+agent = ["mcp>=2"]
+
+[project.scripts]
+las-protacs-mcp = "lasprotacs.mcp_server:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]

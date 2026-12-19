@@ -31,8 +31,16 @@ _NOT_OXIDISED = "!$([#7,#16]~[OX1]);!$([#7,#16][#16X4]);!$([#7,#16][#16X3]);!$([
 _ALERTS: list[tuple[str, str]] = [
     ("hetero-hetero single bond", f"[NX3,OX2,SX2;{_NOT_OXIDISED}]-[NX3,OX2,SX2;{_NOT_OXIDISED}]"),
     ("anhydride", "[CX3](=O)[OX2][CX3](=O)"),
-    ("N,N-acetal", "[NX3][CX4H1,CX4H2][NX3]"),
-    ("N,O-acetal", "[NX3][CX4H1,CX4H2][OX2]"),
+    # Any nitrogen, not only NX3.  The design bench found the case that earns
+    # this: JQ1's exit vector is the methine between the diazepine imine and
+    # the triazole, so joining an ether-terminated linker there gives a carbon
+    # carrying both an imine nitrogen and an alkoxy oxygen -- an N,O-acetal in
+    # everything but the oxidation state of the nitrogen, and the first thing a
+    # chemist would strike off the list.  An [NX3] pattern walks straight past
+    # it.  Only motifs *created by the join* are reported, so a cyclic acetal
+    # that arrived inside a published warhead is still not flagged.
+    ("N,N-acetal", "[#7][CX4H1,CX4H2][#7]"),
+    ("N,O-acetal", "[#7][CX4H1,CX4H2][OX2]"),
     ("O,O-acetal (acyclic)", "[OX2;R0][CX4H1,CX4H2;R0][OX2;R0]"),
     ("imine (acyclic)", "[CX3;R0]=[NX2;R0][#6]"),
     ("gem-diol", "[OX2H1][CX4][OX2H1]"),
